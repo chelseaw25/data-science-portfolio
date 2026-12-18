@@ -55,6 +55,7 @@ longer word. `str_detect()` checks whether each poem contains a match, and the a
 of those TRUE/FALSE values is the share of poems with that theme.
 
 ```{r}
+#| label: themes
 themes <- poems |>
   summarise(
     Death = mean(str_detect(text, "(?i)\\b(death|die|dies|died|dying|dead|grave)\\b")),
@@ -69,6 +70,9 @@ themes
 ```
 
 ```{r}
+#| label: fig-themes
+#| fig-cap: "Percent of Emily Dickinson's poems that mention each theme, based on keyword matches."
+#| fig-alt: "Horizontal bar chart of four themes ordered from most to least common. Nature is the longest bar at about 31 percent of poems, followed by Death at about 22 percent, God at about 19 percent, and Love at about 7 percent."
 ggplot(themes, aes(x = share, y = theme)) +
   geom_col(fill = "steelblue") +
   scale_x_continuous(labels = scales::percent) +
@@ -91,6 +95,7 @@ word "grave" without being mainly about death.
 ## Question 2: Does the dashes differ across file groups?
 
 ```{r}
+#| label: dashes
 dash_by_group <- poems |>
   group_by(group) |>
   summarise(avg_dashes = mean(n_dashes)) |>
@@ -100,6 +105,9 @@ dash_by_group
 ```
 
 ```{r}
+#| label: fig-dashes
+#| fig-cap: "Average number of dashes per poem in each of the three file groups."
+#| fig-alt: "Bar chart of the average number of dashes per poem for three file groups. File group 1 has the shortest bar at about 0.5 dashes per poem, file group 2 is in the middle at about 0.7, and file group 3 has the tallest bar at about 0.8."
 ggplot(dash_by_group, aes(x = group, y = avg_dashes)) +
   geom_col(fill = "darkorange") +
   labs(

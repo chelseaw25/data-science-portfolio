@@ -10,7 +10,7 @@
 <meta name="dcterms.date" content="2026-09-28">
 <meta name="description" content="Analysis of Antarctic penguin measurements">
 
-<title>Palmer Penguins – Chelsea’s Website</title>
+<title>Palmer Penguins – Chelsea Williams</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -125,7 +125,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Chelsea’s Website</span>
+    <span class="navbar-title">Chelsea Williams</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -133,37 +133,52 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-viz" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Data Viz</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-visualization" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Visualization</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-data-viz">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-visualization">    
         <li>
     <a class="dropdown-item" href="./tidytuesday1.html">
- <span class="dropdown-text">Palm Trees</span></a>
+ <span class="dropdown-text">Palm Tree Traits</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./tidytuesday2.html">
- <span class="dropdown-text">Palmer Penguins</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./textanalysis.html">
- <span class="dropdown-text">Text Analysis</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./estimate.html">
- <span class="dropdown-text">Estimate</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./ethics.html">
- <span class="dropdown-text">Ethics</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./sql.html">
- <span class="dropdown-text">SQL</span></a>
+ <span class="dropdown-text">Penguin Body Measurements</span></a>
   </li>  
     </ul>
   </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-analysis" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Analysis</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-analysis">    
+        <li>
+    <a class="dropdown-item" href="./textanalysis.html">
+ <span class="dropdown-text">Emily Dickinson’s Poems</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./estimate.html">
+ <span class="dropdown-text">Shuffled Playlist Simulation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./sql.html">
+ <span class="dropdown-text">Police Stop Search Rates (SQL)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./ethics.html"> 
+<span class="menu-text">Data Ethics: COMPAS</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./finalpres.html"> 
+<span class="menu-text">Presentation</span></a>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -183,6 +198,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#about-the-data" id="toc-about-the-data" class="nav-link active" data-scroll-target="#about-the-data">About the data</a></li>
   <li><a href="#plot" id="toc-plot" class="nav-link" data-scroll-target="#plot">Plot</a></li>
+  <li><a href="#what-the-plot-shows" id="toc-what-the-plot-shows" class="nav-link" data-scroll-target="#what-the-plot-shows">What the plot shows</a></li>
   <li><a href="#data-source" id="toc-data-source" class="nav-link" data-scroll-target="#data-source">Data source</a></li>
   </ul>
 </nav>
@@ -232,6 +248,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="plot" class="level2">
 <h2 class="anchored" data-anchor-id="plot">Plot</h2>
+<p>The plot below shows every penguin as a point. Penguins that are missing either measurement are dropped.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -252,13 +269,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="tidytuesday2_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-penguins" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Scatterplot of flipper length in millimeters on the x-axis and body mass in grams on the y-axis. Points rise from the lower left to the upper right. Adelie and Chinstrap penguins overlap in the lower left, with flippers from about 172 to 212 millimeters and masses from about 2,700 to 4,800 grams. Gentoo penguins form a separate cluster in the upper right, with flippers from about 203 to 231 millimeters and masses from about 3,950 to 6,300 grams.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-penguins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="tidytuesday2_files/figure-html/fig-penguins-1.png" class="img-fluid figure-img" alt="Scatterplot of flipper length in millimeters on the x-axis and body mass in grams on the y-axis. Points rise from the lower left to the upper right. Adelie and Chinstrap penguins overlap in the lower left, with flippers from about 172 to 212 millimeters and masses from about 2,700 to 4,800 grams. Gentoo penguins form a separate cluster in the upper right, with flippers from about 203 to 231 millimeters and masses from about 3,950 to 6,300 grams." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-penguins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Flipper length and body mass for penguins in the Palmer Archipelago, colored by species.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
+</section>
+<section id="what-the-plot-shows" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-plot-shows">What the plot shows</h2>
+<p><a href="#fig-penguins" class="quarto-xref">Figure&nbsp;1</a> shows a strong positive relationship: penguins with longer flippers are also heavier. The overall correlation is about 0.87, where 1 would mean a perfect straight-line match. The species also form clear groups. Gentoo penguins sit in the upper right, with the longest flippers and the highest body mass, while Adelie and Chinstrap penguins overlap in the lower left.</p>
+<p>This plot shows an association, not a cause. Longer flippers do not make a penguin heavier. Both are probably the result of a penguin simply being a bigger animal. Part of the strong overall pattern also comes from the difference between Gentoo penguins and the other two species, so the relationship inside each species is weaker than the overall one.</p>
 </section>
 <section id="data-source" class="level2">
 <h2 class="anchored" data-anchor-id="data-source">Data source</h2>

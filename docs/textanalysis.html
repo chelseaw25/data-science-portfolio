@@ -8,7 +8,7 @@
 
 <meta name="author" content="Chelsea Williams">
 
-<title>Emily Dickinson’s Poems – Chelsea's Website</title>
+<title>Emily Dickinson’s Poems – Chelsea Williams</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -123,7 +123,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Chelsea’s Website</span>
+    <span class="navbar-title">Chelsea Williams</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -131,37 +131,52 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-viz" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Data Viz</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-visualization" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Visualization</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-data-viz">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-visualization">    
         <li>
     <a class="dropdown-item" href="./tidytuesday1.html">
- <span class="dropdown-text">Palm Trees</span></a>
+ <span class="dropdown-text">Palm Tree Traits</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./tidytuesday2.html">
- <span class="dropdown-text">Palmer Penguins</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./textanalysis.html">
- <span class="dropdown-text">Text Analysis</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./estimate.html">
- <span class="dropdown-text">Estimate</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./ethics.html">
- <span class="dropdown-text">Ethics</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./sql.html">
- <span class="dropdown-text">SQL</span></a>
+ <span class="dropdown-text">Penguin Body Measurements</span></a>
   </li>  
     </ul>
   </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-analysis" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Analysis</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-analysis">    
+        <li>
+    <a class="dropdown-item" href="./textanalysis.html">
+ <span class="dropdown-text">Emily Dickinson’s Poems</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./estimate.html">
+ <span class="dropdown-text">Shuffled Playlist Simulation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./sql.html">
+ <span class="dropdown-text">Police Stop Search Rates (SQL)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./ethics.html"> 
+<span class="menu-text">Data Ethics: COMPAS</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./finalpres.html"> 
+<span class="menu-text">Presentation</span></a>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -307,9 +322,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="textanalysis_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-themes" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Horizontal bar chart of four themes ordered from most to least common. Nature is the longest bar at about 31 percent of poems, followed by Death at about 22 percent, God at about 19 percent, and Love at about 7 percent.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-themes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="textanalysis_files/figure-html/fig-themes-1.png" class="img-fluid figure-img" alt="Horizontal bar chart of four themes ordered from most to least common. Nature is the longest bar at about 31 percent of poems, followed by Death at about 22 percent, God at about 19 percent, and Love at about 7 percent." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-themes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Percent of Emily Dickinson’s poems that mention each theme, based on keyword matches.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -350,9 +370,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="textanalysis_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-dashes" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Bar chart of the average number of dashes per poem for three file groups. File group 1 has the shortest bar at about 0.5 dashes per poem, file group 2 is in the middle at about 0.7, and file group 3 has the tallest bar at about 0.8.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dashes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="textanalysis_files/figure-html/fig-dashes-1.png" class="img-fluid figure-img" alt="Bar chart of the average number of dashes per poem for three file groups. File group 1 has the shortest bar at about 0.5 dashes per poem, file group 2 is in the middle at about 0.7, and file group 3 has the tallest bar at about 0.8." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dashes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Average number of dashes per poem in each of the three file groups.
+</figcaption>
 </figure>
 </div>
 </div>

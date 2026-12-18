@@ -8,7 +8,7 @@
 
 <meta name="author" content="Chelsea Williams">
 
-<title>Ethical Dilemma – Chelsea Williams | Data Science Portfolio</title>
+<title>Ethical Dilemma – Chelsea Williams</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -123,7 +123,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Chelsea Williams | Data Science Portfolio</span>
+    <span class="navbar-title">Chelsea Williams</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -194,12 +194,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#my-ethical-dilemma" id="toc-my-ethical-dilemma" class="nav-link active" data-scroll-target="#my-ethical-dilemma">My Ethical Dilemma</a></li>
-  <li><a href="#item-1-race-as-a-variable" id="toc-item-1-race-as-a-variable" class="nav-link" data-scroll-target="#item-1-race-as-a-variable">Item #1: Race as a variable</a></li>
-  <li><a href="#item-2-how-the-data-was-collected" id="toc-item-2-how-the-data-was-collected" class="nav-link" data-scroll-target="#item-2-how-the-data-was-collected">Item #2: How the data was collected</a></li>
-  <li><a href="#item-3-data-being-used-in-unintended-ways" id="toc-item-3-data-being-used-in-unintended-ways" class="nav-link" data-scroll-target="#item-3-data-being-used-in-unintended-ways">Item #3: Data being used in unintended ways</a></li>
-  <li><a href="#item-4-making-better-informed-decisions" id="toc-item-4-making-better-informed-decisions" class="nav-link" data-scroll-target="#item-4-making-better-informed-decisions">Item #4: Making better-informed decisions</a></li>
-  <li><a href="#why-it-matters" id="toc-why-it-matters" class="nav-link" data-scroll-target="#why-it-matters">Why it Matters?</a></li>
+  <li><a href="#the-ethical-dilemma" id="toc-the-ethical-dilemma" class="nav-link active" data-scroll-target="#the-ethical-dilemma">The ethical dilemma</a></li>
+  <li><a href="#race-as-a-variable" id="toc-race-as-a-variable" class="nav-link" data-scroll-target="#race-as-a-variable">Race as a variable</a></li>
+  <li><a href="#how-the-data-was-collected" id="toc-how-the-data-was-collected" class="nav-link" data-scroll-target="#how-the-data-was-collected">How the data was collected</a></li>
+  <li><a href="#data-used-in-unintended-ways" id="toc-data-used-in-unintended-ways" class="nav-link" data-scroll-target="#data-used-in-unintended-ways">Data used in unintended ways</a></li>
+  <li><a href="#empowering-others-to-make-informed-decisions" id="toc-empowering-others-to-make-informed-decisions" class="nav-link" data-scroll-target="#empowering-others-to-make-informed-decisions">Empowering others to make informed decisions</a></li>
+  <li><a href="#who-benefits-who-is-harmed-and-who-has-power" id="toc-who-benefits-who-is-harmed-and-who-has-power" class="nav-link" data-scroll-target="#who-benefits-who-is-harmed-and-who-has-power">Who benefits, who is harmed, and who has power</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
@@ -238,32 +238,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="my-ethical-dilemma" class="level2">
-<h2 class="anchored" data-anchor-id="my-ethical-dilemma">My Ethical Dilemma</h2>
-<p>COMPAS is a software made by Northpoint that scores defendants on the likelihood of them reoffencing.A defendant’s answers to 137 questions, plus their criminal record, are turned into a score from 1 (low risk) to 10 (high risk). In some states, judges see these scores when they decide on bail and sentences (Angwin et al., 2016).</p>
-<p>The data science component here is the predictive model and the dilemma is that ProPublic found that errors fell unevenly by race. For example, in Broward County, Florida, Black defendents who did not reoffend where labeled “high risk” more often than their white counterparts.</p>
+<section id="the-ethical-dilemma" class="level2">
+<h2 class="anchored" data-anchor-id="the-ethical-dilemma">The ethical dilemma</h2>
+<p>COMPAS is software made by Northpointe that scores defendants on the likelihood that they will reoffend. A defendant’s answers to 137 questions, plus their criminal record, are turned into a score from 1 (low risk) to 10 (high risk). In some states, judges see these scores when they decide on bail and sentences (Angwin et al., 2016).</p>
+<p>The data science component here is the predictive model. The dilemma is that ProPublica found that its errors fell unevenly by race. In Broward County, Florida, about 45% of Black defendants who did not reoffend within two years were labeled higher risk, compared with about 23% of white defendants who did not reoffend. White defendants who did reoffend were labeled low risk about 48% of the time, compared with about 28% for Black defendants who reoffended (Angwin et al., 2016). Northpointe disagreed with this conclusion. It argued that COMPAS is fair because a given score means about the same chance of reoffending for Black and white defendants (Dieterich et al., 2016).</p>
 </section>
-<section id="item-1-race-as-a-variable" class="level2">
-<h2 class="anchored" data-anchor-id="item-1-race-as-a-variable">Item #1: Race as a variable</h2>
-<p>COMPAS does not ask about race, but Northpointe told Problublica that the formula it uses includes factors like education level and if the persn holds a job. (Angiwn et al.,2016) Northpointe’s report says the inputs include prior arrests, age, and a “vocational education scale”. In Broward, defendands has more prior arrests and were younger (Dieterich et al.&nbsp;2016). In my opinion, these inputs can be stand ins for race. They relfect unequal policing and unequal access to jobs and schools.</p>
+<section id="race-as-a-variable" class="level2">
+<h2 class="anchored" data-anchor-id="race-as-a-variable">Race as a variable</h2>
+<p>COMPAS does not ask about race, but Northpointe told ProPublica that the formula it uses includes factors like education level and whether the person holds a job (Angwin et al., 2016). Northpointe’s report says the inputs include prior arrests, age, and a “vocational education scale”. In Broward, defendants had more prior arrests and were younger (Dieterich et al., 2016). In my opinion, these inputs can be stand-ins for race. They reflect unequal policing and unequal access to jobs and schools.</p>
 </section>
-<section id="item-2-how-the-data-was-collected" class="level2">
-<h2 class="anchored" data-anchor-id="item-2-how-the-data-was-collected">Item #2: How the data was collected</h2>
+<section id="how-the-data-was-collected" class="level2">
+<h2 class="anchored" data-anchor-id="how-the-data-was-collected">How the data was collected</h2>
 <p>The outcome COMPAS predicts is a new arrest, not a new crime (Dieterich et al., 2016). Arrests depend on where police patrol and who they stop. If one group is watched more closely, it will have more arrests, and the model will treat that group as riskier. The study also covers only one county in Florida in 2013 and 2014, so we cannot assume the results apply everywhere (Angwin et al., 2016).</p>
 </section>
-<section id="item-3-data-being-used-in-unintended-ways" class="level2">
-<h2 class="anchored" data-anchor-id="item-3-data-being-used-in-unintended-ways">Item #3: Data being used in unintended ways</h2>
-<p>ProPublic reports that the creator of COMPAS, Tim Brennan, did not originally design it to be used for sentenceing. He claimed he later “softened” on that idea (Angwin et al., 2016). Still, judges in several states see the scored during sentencing. A tool build to guide treatment and supervision ended up impacting people’s prison sentences.</p>
+<section id="data-used-in-unintended-ways" class="level2">
+<h2 class="anchored" data-anchor-id="data-used-in-unintended-ways">Data used in unintended ways</h2>
+<p>ProPublica reports that the creator of COMPAS, Tim Brennan, did not originally design it to be used for sentencing. He said he later “softened” on that idea (Angwin et al., 2016). Still, judges in several states see the scores during sentencing. A tool built to guide treatment and supervision ended up affecting people’s prison sentences.</p>
 </section>
-<section id="item-4-making-better-informed-decisions" class="level2">
-<h2 class="anchored" data-anchor-id="item-4-making-better-informed-decisions">Item #4: Making better-informed decisions</h2>
-<p>COMPAS fails this principle in a couple ways. First, the formula is a secret Northpointe told ProPublica only the basics of what goes into the score, such as education level and whether the person has a job. It said the exact calculations are proprietary and would not share them (Angwin et al., 2016). So a defendant cannot see how much each answer counts toward their score. Second, the affected peple don’t know about the score until it matters. ProPublica mentions Paul Zilly, who first heard about his score during his sentencing hearing in Wisconsin, when a lot was already riding on it (Angwin et al., 2016).</p>
+<section id="empowering-others-to-make-informed-decisions" class="level2">
+<h2 class="anchored" data-anchor-id="empowering-others-to-make-informed-decisions">Empowering others to make informed decisions</h2>
+<p>A good data tool should help the people who rely on it, and the people it affects, make informed decisions. COMPAS falls short of this in a couple of ways.</p>
+<p>First, the formula is a secret. Northpointe told ProPublica only the basics of what goes into the score, such as education level and whether the person has a job. It said the exact calculations are proprietary and would not share them (Angwin et al., 2016). So a defendant cannot see how much each answer counts toward their score, and a lawyer cannot challenge it. Judges, who are supposed to weigh the score, cannot judge how reliable it is either, and the public cannot tell whether the tool is fair.</p>
+<p>Second, the people affected do not know about the score until it matters. ProPublica describes Paul Zilly, who first heard about his score during his sentencing hearing in Wisconsin, when a lot was already riding on it (Angwin et al., 2016). Informed decisions by defendants, judges, and the public all require that they can see what the score is and how it was made.</p>
 </section>
-<section id="why-it-matters" class="level2">
-<h2 class="anchored" data-anchor-id="why-it-matters">Why it Matters?</h2>
-<p>Who benefits? Northpointe benefits from the profit, along side courts as the scores give them a cheap and fast way to make decisions when prisons are crowded and budgets are tight. (Angwin et al., 2016). This is the “profit (for a few)” and “efficiency (amidst scarcity)” from Data Feminism.</p>
-<p>Who is harmed? Black defendants who are labeled high risk incorrectly may face longer sentences or higher bail. Everyone faces harm if they cannot see/challenge the score.</p>
-<p>Power A private company’s hidden formula influences decisions about people’s freedom, and the people affected have no say. This is the “surveillance (of the minoritized)” in the quote. The disagreement shows that “fair” depends on who chooses the definition, and the people judged by the tool are not the ones choosing.</p>
+<section id="who-benefits-who-is-harmed-and-who-has-power" class="level2">
+<h2 class="anchored" data-anchor-id="who-benefits-who-is-harmed-and-who-has-power">Who benefits, who is harmed, and who has power</h2>
+<p><strong>Who benefits?</strong> Northpointe is a for-profit company, so it benefits from selling COMPAS, although the sources I read do not say how much it earns from the tool. Courts also benefit, because the scores give them a cheap and fast way to make decisions when prisons are crowded and budgets are tight (Angwin et al., 2016). This fits the “profit (for a few)” and “efficiency (amidst scarcity)” that D’Ignazio and Klein (2020) describe in <em>Data Feminism</em> as the goals data science often serves.</p>
+<p><strong>Who is harmed?</strong> Black defendants who are incorrectly labeled high risk may face longer sentences or higher bail. Everyone is harmed if they cannot see or challenge the score.</p>
+<p><strong>Who has power?</strong> A private company’s hidden formula influences decisions about people’s freedom, and the people affected have no say. This is the “surveillance (of the minoritized)” that D’Ignazio and Klein (2020) write about. The disagreement between ProPublica and Northpointe shows that “fair” depends on who chooses the definition, and the people judged by the tool are not the ones choosing.</p>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
@@ -815,42 +817,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co">  warning: false</span></span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">  message: false</span></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">## My Ethical Dilemma </span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">## The ethical dilemma</span></span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>COMPAS is a software made by Northpoint that scores defendants on the likelihood of them reoffencing.A defendant's answers to 137 questions, plus their criminal record, are turned into a score from 1 (low risk) to 10 (high risk). In some states, judges see these scores when they decide on bail and sentences (Angwin et al., 2016).  </span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>COMPAS is software made by Northpointe that scores defendants on the likelihood that they will reoffend. A defendant's answers to 137 questions, plus their criminal record, are turned into a score from 1 (low risk) to 10 (high risk). In some states, judges see these scores when they decide on bail and sentences (Angwin et al., 2016).</span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>The data science component here is the predictive model and the dilemma is that ProPublic found that errors fell unevenly by race. For example, in Broward County, Florida, Black defendents who did not reoffend where labeled "high risk" more often than their white counterparts. </span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>The data science component here is the predictive model. The dilemma is that ProPublica found that its errors fell unevenly by race. In Broward County, Florida, about 45% of Black defendants who did not reoffend within two years were labeled higher risk, compared with about 23% of white defendants who did not reoffend. White defendants who did reoffend were labeled low risk about 48% of the time, compared with about 28% for Black defendants who reoffended (Angwin et al., 2016). Northpointe disagreed with this conclusion. It argued that COMPAS is fair because a given score means about the same chance of reoffending for Black and white defendants (Dieterich et al., 2016).</span>
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="fu">## Item #1: Race as a variable</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="fu">## Race as a variable</span></span>
 <span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>COMPAS does not ask about race, but Northpointe told Problublica that the formula it uses includes factors like education level and if the persn holds a job. (Angiwn et al.,2016) Northpointe's report says the inputs include prior arrests, age, and a "vocational education scale". In Broward, defendands has more prior arrests and were younger (Dieterich et al. 2016). In my opinion, these inputs can be stand ins for race. They relfect unequal policing and unequal access to jobs and schools. </span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>COMPAS does not ask about race, but Northpointe told ProPublica that the formula it uses includes factors like education level and whether the person holds a job (Angwin et al., 2016). Northpointe's report says the inputs include prior arrests, age, and a "vocational education scale". In Broward, defendants had more prior arrests and were younger (Dieterich et al., 2016). In my opinion, these inputs can be stand-ins for race. They reflect unequal policing and unequal access to jobs and schools.</span>
 <span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="fu">## Item #2: How the data was collected</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="fu">## How the data was collected</span></span>
 <span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>The outcome COMPAS predicts is a new arrest, not a new crime (Dieterich et al., 2016). Arrests depend on where police patrol and who they stop. If one group is watched more closely, it will have more arrests, and the model will treat that group as riskier. The study also covers only one county in Florida in 2013 and 2014, so we cannot assume the results apply everywhere (Angwin et al., 2016).</span>
 <span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="fu">## Item #3: Data being used in unintended ways</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="fu">## Data used in unintended ways</span></span>
 <span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>ProPublic reports that the creator of COMPAS, Tim Brennan, did not originally design it to be used for sentenceing. He claimed he later "softened" on that idea (Angwin et al., 2016). Still, judges in several states see the scored during sentencing. A tool build to guide treatment and supervision ended up impacting people's prison sentences. </span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>ProPublica reports that the creator of COMPAS, Tim Brennan, did not originally design it to be used for sentencing. He said he later "softened" on that idea (Angwin et al., 2016). Still, judges in several states see the scores during sentencing. A tool built to guide treatment and supervision ended up affecting people's prison sentences.</span>
 <span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="fu">## Item #4: Making better-informed decisions</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="fu">## Empowering others to make informed decisions</span></span>
 <span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>COMPAS fails this principle in a couple ways. First, the formula is a secret Northpointe told ProPublica only the basics of what goes into the score, such as education level and whether the person has a job. It said the exact calculations are proprietary and would not share them (Angwin et al., 2016). So a defendant cannot see how much each answer counts toward their score. Second, the affected peple don't know about the score until it matters. ProPublica mentions Paul Zilly, who first heard about his score during his sentencing hearing in Wisconsin, when a lot was already riding on it (Angwin et al., 2016).</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>A good data tool should help the people who rely on it, and the people it affects, make informed decisions. COMPAS falls short of this in a couple of ways.</span>
 <span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="fu">## Why it Matters? </span></span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>Who benefits?</span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>Northpointe benefits from the profit, along side courts as the scores give them a cheap and fast way to make decisions when prisons are crowded and budgets are tight. (Angwin et al., 2016). This is the "profit (for a few)" and "efficiency (amidst scarcity)" from Data Feminism.</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>First, the formula is a secret. Northpointe told ProPublica only the basics of what goes into the score, such as education level and whether the person has a job. It said the exact calculations are proprietary and would not share them (Angwin et al., 2016). So a defendant cannot see how much each answer counts toward their score, and a lawyer cannot challenge it. Judges, who are supposed to weigh the score, cannot judge how reliable it is either, and the public cannot tell whether the tool is fair.</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>Second, the people affected do not know about the score until it matters. ProPublica describes Paul Zilly, who first heard about his score during his sentencing hearing in Wisconsin, when a lot was already riding on it (Angwin et al., 2016). Informed decisions by defendants, judges, and the public all require that they can see what the score is and how it was made.</span>
 <span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>Who is harmed?</span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>Black defendants who are labeled high risk incorrectly may face longer sentences or higher bail. Everyone faces harm if they cannot see/challenge the score. </span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>Power </span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>A private company's hidden formula influences decisions about people's freedom, and the people affected have no say. This is the "surveillance (of the minoritized)" in the quote. The disagreement shows that "fair" depends on who chooses the definition, and the people judged by the tool are not the ones choosing.</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="fu">## Who benefits, who is harmed, and who has power</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>**Who benefits?** Northpointe is a for-profit company, so it benefits from selling COMPAS, although the sources I read do not say how much it earns from the tool. Courts also benefit, because the scores give them a cheap and fast way to make decisions when prisons are crowded and budgets are tight (Angwin et al., 2016). This fits the "profit (for a few)" and "efficiency (amidst scarcity)" that D'Ignazio and Klein (2020) describe in *Data Feminism* as the goals data science often serves.</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>**Who is harmed?** Black defendants who are incorrectly labeled high risk may face longer sentences or higher bail. Everyone is harmed if they cannot see or challenge the score.</span>
 <span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="fu">## References</span></span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>Angwin, J., Larson, J., Mattu, S., &amp; Kirchner, L. (2016, May 23). Machine bias. ProPublica. https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing</span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>Dieterich, W., Mendoza, C., &amp; Brennan, T. (2016, July 8). COMPAS risk scales: Demonstrating accuracy equity and predictive parity. Northpointe Inc. Research Department. https://protecciondata.es/wp-content/uploads/2025/09/ProPublica-Commentary-Final-070616.pdf</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>**Who has power?** A private company's hidden formula influences decisions about people's freedom, and the people affected have no say. This is the "surveillance (of the minoritized)" that D'Ignazio and Klein (2020) write about. The disagreement between ProPublica and Northpointe shows that "fair" depends on who chooses the definition, and the people judged by the tool are not the ones choosing.</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="fu">## References</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>Angwin, J., Larson, J., Mattu, S., &amp; Kirchner, L. (2016, May 23). Machine bias. ProPublica. https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>Dieterich, W., Mendoza, C., &amp; Brennan, T. (2016, July 8). COMPAS risk scales: Demonstrating accuracy equity and predictive parity. Northpointe Inc. Research Department. https://protecciondata.es/wp-content/uploads/2025/09/ProPublica-Commentary-Final-070616.pdf</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 

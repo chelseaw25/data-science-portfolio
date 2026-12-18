@@ -17,8 +17,12 @@ execute:
 This dataset comes from the [TidyTuesday project](https://github.com/rfordatascience/tidytuesday/blob/main/data/2020/2020-07-28/readme.md) (week of July 28, 2020). It includes body measurements for three species of penguins Adelie, Chinstrap, and Gentoo that live on islands in the Palmer Archipelago, Antarctica. The plot below looks at the relationship between flipper length and body mass.
 
 ## Plot
+The plot below shows every penguin as a point. Penguins that are missing either measurement are dropped.
 
 ```{r}
+#| label: fig-penguins
+#| fig-cap: "Flipper length and body mass for penguins in the Palmer Archipelago, colored by species."
+#| fig-alt: "Scatterplot of flipper length in millimeters on the x-axis and body mass in grams on the y-axis. Points rise from the lower left to the upper right. Adelie and Chinstrap penguins overlap in the lower left, with flippers from about 172 to 212 millimeters and masses from about 2,700 to 4,800 grams. Gentoo penguins form a separate cluster in the upper right, with flippers from about 203 to 231 millimeters and masses from about 3,950 to 6,300 grams."
 library(tidyverse)
 
 penguins <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2020/2020-07-28/penguins.csv')
@@ -35,6 +39,12 @@ penguins |>
   ) +
   theme_minimal()
 ```
+
+## What the plot shows
+
+@fig-penguins shows a strong positive relationship: penguins with longer flippers are also heavier. The overall correlation is about 0.87, where 1 would mean a perfect straight-line match. The species also form clear groups. Gentoo penguins sit in the upper right, with the longest flippers and the highest body mass, while Adelie and Chinstrap penguins overlap in the lower left.
+
+This plot shows an association, not a cause. Longer flippers do not make a penguin heavier. Both are probably the result of a penguin simply being a bigger animal. Part of the strong overall pattern also comes from the difference between Gentoo penguins and the other two species, so the relationship inside each species is weaker than the overall one.
 
 ## Data source
 

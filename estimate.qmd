@@ -24,6 +24,7 @@ The original source is Spotify. The song information was pulled from Spotify's W
 ## Setup and Data
 
 ```{r}
+#| label: setup
 library(tidyverse)
 set.seed(2026)
 
@@ -35,6 +36,7 @@ glimpse(songs_raw)
 Each row is a song appearing in a playlist. I use the variables `track_artist` and `playlist_genre`. The same song can appear in several playlists, so I keep each song once per genre and drop songs with no artist listed.
 
 ```{r}
+#| label: clean-data
 songs <- songs_raw |>
   filter(!is.na(track_artist))|>
   distinct(playlist_genre, track_id, .keep_all = TRUE)|>
@@ -56,6 +58,9 @@ The table shows, for each genre, how many songs and how many distinct artists ar
 ### Visualizing the original data
 
 ```{r}
+#| label: fig-songs-per-artist
+#| fig-cap: "Average number of songs per artist in each genre's song pool."
+#| fig-alt: "Bar chart of the average number of songs per artist for six genres, ordered from lowest to highest. Pop is lowest at about 2.1 songs per artist, followed by Latin at 2.1, EDM at 2.2, R&B at 2.4, rap at 2.5, and rock highest at about 2.8."
 genre_summary |>
   ggplot(aes(x = reorder(playlist_genre, songs_per_artist),
              y = songs_per_artist, fill = playlist_genre)) +
@@ -75,6 +80,7 @@ Each bar is one genre, and its height is the average number of songs each artist
 I wrote two functions. `back_to_back()` takes the list of artists for one genre (one entry per song) and a playlist length `n`. It randomly picks `n` songs without replacement, which gives a random shuffled order. It returns `TRUE` if any two neighboring songs have the same artist. `estimate_prob()` repeats this many times with `map_lgl()` and takes the proportion of `TRUE` results, which estimates the probability of a back-to-back repeat. I then use `map2_dbl()` to run `estimate_prob()` for every combination of genre and playlist length, so I don't have to write out each case by hand.
 
 ```{r}
+#| label: simulation
 # One shuffled playlist: do any two neighboring songs share an artist?
 back_to_back <- function(artists, n) {
   playlist <- sample(artists, size = n, replace = FALSE)
@@ -102,6 +108,9 @@ head(sim_results)
 This table shows the first few simulation results: each row is a genre and playlist length, with the estimated probability of a back-to-back repeat.
 
 ```{r}
+#| label: fig-simulation
+#| fig-cap: "Estimated probability that a shuffled playlist plays the same artist back to back, by playlist length and genre."
+#| fig-alt: "Line chart with playlist length from 10 to 200 songs on the x-axis and the estimated probability of a back-to-back artist repeat on the y-axis, with one line for each of six genres. All six lines rise as playlists get longer, from near zero at 10 songs to roughly 0.2 to 0.45 at 200 songs. The rock line is highest throughout and the pop line is among the lowest."
 sim_results |>
   ggplot(aes(x = n, y = prob, color = genre)) +
   geom_line(linewidth = 1) +
@@ -114,6 +123,7 @@ sim_results |>
 ```
 
 ```{r}
+#| label: summary-values
 at_100 <- sim_results |> filter(n == 100) |> arrange(desc(prob))
 top_genre <- at_100$genre[1]
 top_prob <- round(at_100$prob[1], 2)

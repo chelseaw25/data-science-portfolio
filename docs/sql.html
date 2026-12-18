@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Chelsea Williams">
-<meta name="dcterms.date" content="2026-12-04">
+<meta name="dcterms.date" content="2026-12-18">
 
-<title>Project 5: Search Rates in Police Stops – Chelsea’s Website</title>
+<title>Project 5: Search Rates in Police Stops – Chelsea Williams</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -124,7 +124,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Chelsea’s Website</span>
+    <span class="navbar-title">Chelsea Williams</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -132,37 +132,52 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-viz" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Data Viz</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-visualization" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Visualization</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-data-viz">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-visualization">    
         <li>
     <a class="dropdown-item" href="./tidytuesday1.html">
- <span class="dropdown-text">Palm Trees</span></a>
+ <span class="dropdown-text">Palm Tree Traits</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./tidytuesday2.html">
- <span class="dropdown-text">Palmer Penguins</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./textanalysis.html">
- <span class="dropdown-text">Text Analysis</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./estimate.html">
- <span class="dropdown-text">Estimate</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./ethics.html">
- <span class="dropdown-text">Ethics</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./sql.html">
- <span class="dropdown-text">SQL</span></a>
+ <span class="dropdown-text">Penguin Body Measurements</span></a>
   </li>  
     </ul>
   </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-analysis" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Analysis</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-analysis">    
+        <li>
+    <a class="dropdown-item" href="./textanalysis.html">
+ <span class="dropdown-text">Emily Dickinson’s Poems</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./estimate.html">
+ <span class="dropdown-text">Shuffled Playlist Simulation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./sql.html">
+ <span class="dropdown-text">Police Stop Search Rates (SQL)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./ethics.html"> 
+<span class="menu-text">Data Ethics: COMPAS</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./finalpres.html"> 
+<span class="menu-text">Presentation</span></a>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -219,7 +234,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 4, 2026</p>
+      <p class="date">December 18, 2026</p>
     </div>
   </div>
   
@@ -310,9 +325,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="sql_files/figure-html/plot-time-1.png" class="img-fluid figure-img" width="864"></p>
+<div id="fig-search-time" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Line chart with year on the x-axis and the percent of stops with a search on the y-axis, in three panels for Oakland, San Diego, and San Francisco, with one line each for Black, Hispanic, and white people stopped. Black people have the highest search rate in nearly every year and white people the lowest. Oakland has the highest rates, with Black rates between about 33 and 42 percent. San Diego rates are lower and fairly flat, with Black rates around 8 to 10 percent. In San Francisco the Black rate stays between about 14 and 18 percent while the Hispanic rate falls from about 15 percent to about 5 percent.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-search-time-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="sql_files/figure-html/fig-search-time-1.png" class="img-fluid figure-img" alt="Line chart with year on the x-axis and the percent of stops with a search on the y-axis, in three panels for Oakland, San Diego, and San Francisco, with one line each for Black, Hispanic, and white people stopped. Black people have the highest search rate in nearly every year and white people the lowest. Oakland has the highest rates, with Black rates between about 33 and 42 percent. San Diego rates are lower and fairly flat, with Black rates around 8 to 10 percent. In San Francisco the Black rate stays between about 14 and 18 percent while the Hispanic rate falls from about 15 percent to about 5 percent." width="864">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-search-time-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Share of police stops that involved a search each year, by race of the person stopped, in Oakland, San Diego, and San Francisco.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -366,9 +386,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="sql_files/figure-html/plot-city-1.png" class="img-fluid figure-img" width="864"></p>
+<div id="fig-search-city" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Grouped bar chart with three cities on the x-axis and the percent of stops with a search on the y-axis, with bars for Asian/Pacific Islander, Black, Hispanic, and white people. Oakland has the tallest bars, with Black people at about 38 percent. San Francisco is next, with Black people at about 15.5 percent, and San Diego is lowest, with Black people at about 9 percent. In every city the Black bar is tallest and the white and Asian/Pacific Islander bars are shortest.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-search-city-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="sql_files/figure-html/fig-search-city-1.png" class="img-fluid figure-img" alt="Grouped bar chart with three cities on the x-axis and the percent of stops with a search on the y-axis, with bars for Asian/Pacific Islander, Black, Hispanic, and white people. Oakland has the tallest bars, with Black people at about 38 percent. San Francisco is next, with Black people at about 15.5 percent, and San Diego is lowest, with Black people at about 9 percent. In every city the Black bar is tallest and the white and Asian/Pacific Islander bars are shortest." width="864">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-search-city-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Overall share of police stops that involved a search in each city, by race of the person stopped.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -1094,108 +1119,114 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-75"><a href="#cb7-75" aria-hidden="true" tabindex="-1"></a><span class="fu">### Plot 1: Search rate over time</span></span>
 <span id="cb7-76"><a href="#cb7-76" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-79"><a href="#cb7-79" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb7-80"><a href="#cb7-80" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: plot-time</span></span>
+<span id="cb7-80"><a href="#cb7-80" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-search-time</span></span>
 <span id="cb7-81"><a href="#cb7-81" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 9</span></span>
 <span id="cb7-82"><a href="#cb7-82" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 5</span></span>
-<span id="cb7-83"><a href="#cb7-83" aria-hidden="true" tabindex="-1"></a>search_by_year <span class="sc">|&gt;</span></span>
-<span id="cb7-84"><a href="#cb7-84" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">subject_race =</span> <span class="fu">str_to_title</span>(subject_race)) <span class="sc">|&gt;</span></span>
-<span id="cb7-85"><a href="#cb7-85" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> search_rate, <span class="at">color =</span> subject_race)) <span class="sc">+</span></span>
-<span id="cb7-86"><a href="#cb7-86" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb7-87"><a href="#cb7-87" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb7-88"><a href="#cb7-88" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> city) <span class="sc">+</span></span>
-<span id="cb7-89"><a href="#cb7-89" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">2008</span>,<span class="dv">2026</span>, <span class="at">by=</span> <span class="dv">4</span>))<span class="sc">+</span></span>
-<span id="cb7-90"><a href="#cb7-90" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
-<span id="cb7-91"><a href="#cb7-91" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb7-92"><a href="#cb7-92" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Share of Police Stops That Involved a Search, by Race"</span>,</span>
-<span id="cb7-93"><a href="#cb7-93" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Oakland, San Diego, and San Francisco (groups with 50+ stops)"</span>,</span>
-<span id="cb7-94"><a href="#cb7-94" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Year of stop"</span>,</span>
-<span id="cb7-95"><a href="#cb7-95" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Percent of stops with a search"</span>,</span>
-<span id="cb7-96"><a href="#cb7-96" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"Race of person stopped"</span>,</span>
-<span id="cb7-97"><a href="#cb7-97" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Source: Stanford Open Policing Project"</span></span>
-<span id="cb7-98"><a href="#cb7-98" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb7-99"><a href="#cb7-99" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
-<span id="cb7-100"><a href="#cb7-100" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-101"><a href="#cb7-101" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-102"><a href="#cb7-102" aria-hidden="true" tabindex="-1"></a>Plot 1 shows the percent of stops that involved a search, by year, for each race, with one panel per city. The three departments cover different years: Oakland 2013 to 2017, San Diego 2014 to 2017, and San Francisco 2007 to 2016. In every city, Black drivers have the highest search rate in nearly every year, and white drivers have the lowest. The one exception is early San Francisco, where Hispanic and Black rates are close in 2007 to 2009. Oakland has by far the highest rates, with Black stops ending in a search about 33% to 42% of the time, compared with 12% to 20% for white stops. Oakland's rates dipped in 2014 and 2015 and then rose in 2016 and 2017 for all three groups. San Diego's rates are lower and fairly flat, with Black rates around 8% to 10% and white rates around 2% to 4%. In San Francisco, the Black search rate stayed roughly between 14% and 18% across the decade. The Hispanic rate fell from about 15% in 2008 to about 5% to 6% by 2014, and the white rate slowly declined from about 4% to 2%. As a result, the gap between Black and Hispanic drivers in San Francisco widened over time.</span>
-<span id="cb7-103"><a href="#cb7-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-104"><a href="#cb7-104" aria-hidden="true" tabindex="-1"></a><span class="fu">## Query 2: Overall search rates by city and race</span></span>
-<span id="cb7-105"><a href="#cb7-105" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-106"><a href="#cb7-106" aria-hidden="true" tabindex="-1"></a>Here I collapse across years and compare the overall search rate and the number of stops for each city and race. <span class="in">`ORDER BY`</span> sorts the groups by search rate within each city.</span>
-<span id="cb7-107"><a href="#cb7-107" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-110"><a href="#cb7-110" aria-hidden="true" tabindex="-1"></a><span class="in">```{sql}</span></span>
-<span id="cb7-111"><a href="#cb7-111" aria-hidden="true" tabindex="-1"></a><span class="co">--| connection: con_traffic</span></span>
-<span id="cb7-112"><a href="#cb7-112" aria-hidden="true" tabindex="-1"></a><span class="co">--| output.var: search_by_city</span></span>
-<span id="cb7-113"><a href="#cb7-113" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> city,</span>
-<span id="cb7-114"><a href="#cb7-114" aria-hidden="true" tabindex="-1"></a>       subject_race,</span>
-<span id="cb7-115"><a href="#cb7-115" aria-hidden="true" tabindex="-1"></a>       <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> n_stops,</span>
-<span id="cb7-116"><a href="#cb7-116" aria-hidden="true" tabindex="-1"></a>       <span class="fu">AVG</span>(<span class="cf">CASE</span> <span class="cf">WHEN</span> search_conducted <span class="op">=</span> <span class="dv">1</span> <span class="cf">THEN</span> <span class="dv">1</span> <span class="cf">ELSE</span> <span class="dv">0</span> <span class="cf">END</span>) <span class="kw">AS</span> search_rate</span>
-<span id="cb7-117"><a href="#cb7-117" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> (</span>
-<span id="cb7-118"><a href="#cb7-118" aria-hidden="true" tabindex="-1"></a>  <span class="kw">SELECT</span> <span class="st">'Oakland'</span> <span class="kw">AS</span> city, subject_race, search_conducted</span>
-<span id="cb7-119"><a href="#cb7-119" aria-hidden="true" tabindex="-1"></a>  <span class="kw">FROM</span> ca_oakland_2020_04_01</span>
-<span id="cb7-120"><a href="#cb7-120" aria-hidden="true" tabindex="-1"></a>  <span class="kw">UNION</span> <span class="kw">ALL</span></span>
-<span id="cb7-121"><a href="#cb7-121" aria-hidden="true" tabindex="-1"></a>  <span class="kw">SELECT</span> <span class="st">'San Diego'</span> <span class="kw">AS</span> city, subject_race, search_conducted</span>
-<span id="cb7-122"><a href="#cb7-122" aria-hidden="true" tabindex="-1"></a>  <span class="kw">FROM</span> ca_san_diego_2020_04_01</span>
+<span id="cb7-83"><a href="#cb7-83" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Share of police stops that involved a search each year, by race of the person stopped, in Oakland, San Diego, and San Francisco."</span></span>
+<span id="cb7-84"><a href="#cb7-84" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line chart with year on the x-axis and the percent of stops with a search on the y-axis, in three panels for Oakland, San Diego, and San Francisco, with one line each for Black, Hispanic, and white people stopped. Black people have the highest search rate in nearly every year and white people the lowest. Oakland has the highest rates, with Black rates between about 33 and 42 percent. San Diego rates are lower and fairly flat, with Black rates around 8 to 10 percent. In San Francisco the Black rate stays between about 14 and 18 percent while the Hispanic rate falls from about 15 percent to about 5 percent."</span></span>
+<span id="cb7-85"><a href="#cb7-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-86"><a href="#cb7-86" aria-hidden="true" tabindex="-1"></a>search_by_year <span class="sc">|&gt;</span></span>
+<span id="cb7-87"><a href="#cb7-87" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">subject_race =</span> <span class="fu">str_to_title</span>(subject_race)) <span class="sc">|&gt;</span></span>
+<span id="cb7-88"><a href="#cb7-88" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> search_rate, <span class="at">color =</span> subject_race)) <span class="sc">+</span></span>
+<span id="cb7-89"><a href="#cb7-89" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb7-90"><a href="#cb7-90" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb7-91"><a href="#cb7-91" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> city) <span class="sc">+</span></span>
+<span id="cb7-92"><a href="#cb7-92" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">2008</span>,<span class="dv">2026</span>, <span class="at">by=</span> <span class="dv">4</span>))<span class="sc">+</span></span>
+<span id="cb7-93"><a href="#cb7-93" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
+<span id="cb7-94"><a href="#cb7-94" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb7-95"><a href="#cb7-95" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Share of Police Stops That Involved a Search, by Race"</span>,</span>
+<span id="cb7-96"><a href="#cb7-96" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Oakland, San Diego, and San Francisco (groups with 50+ stops)"</span>,</span>
+<span id="cb7-97"><a href="#cb7-97" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Year of stop"</span>,</span>
+<span id="cb7-98"><a href="#cb7-98" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Percent of stops with a search"</span>,</span>
+<span id="cb7-99"><a href="#cb7-99" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"Race of person stopped"</span>,</span>
+<span id="cb7-100"><a href="#cb7-100" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Source: Stanford Open Policing Project"</span></span>
+<span id="cb7-101"><a href="#cb7-101" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-102"><a href="#cb7-102" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb7-103"><a href="#cb7-103" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-104"><a href="#cb7-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-105"><a href="#cb7-105" aria-hidden="true" tabindex="-1"></a>Plot 1 shows the percent of stops that involved a search, by year, for each race, with one panel per city. The three departments cover different years: Oakland 2013 to 2017, San Diego 2014 to 2017, and San Francisco 2007 to 2016. In every city, Black drivers have the highest search rate in nearly every year, and white drivers have the lowest. The one exception is early San Francisco, where Hispanic and Black rates are close in 2007 to 2009. Oakland has by far the highest rates, with Black stops ending in a search about 33% to 42% of the time, compared with 12% to 20% for white stops. Oakland's rates dipped in 2014 and 2015 and then rose in 2016 and 2017 for all three groups. San Diego's rates are lower and fairly flat, with Black rates around 8% to 10% and white rates around 2% to 4%. In San Francisco, the Black search rate stayed roughly between 14% and 18% across the decade. The Hispanic rate fell from about 15% in 2008 to about 5% to 6% by 2014, and the white rate slowly declined from about 4% to 2%. As a result, the gap between Black and Hispanic drivers in San Francisco widened over time.</span>
+<span id="cb7-106"><a href="#cb7-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-107"><a href="#cb7-107" aria-hidden="true" tabindex="-1"></a><span class="fu">## Query 2: Overall search rates by city and race</span></span>
+<span id="cb7-108"><a href="#cb7-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-109"><a href="#cb7-109" aria-hidden="true" tabindex="-1"></a>Here I collapse across years and compare the overall search rate and the number of stops for each city and race. <span class="in">`ORDER BY`</span> sorts the groups by search rate within each city.</span>
+<span id="cb7-110"><a href="#cb7-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-113"><a href="#cb7-113" aria-hidden="true" tabindex="-1"></a><span class="in">```{sql}</span></span>
+<span id="cb7-114"><a href="#cb7-114" aria-hidden="true" tabindex="-1"></a><span class="co">--| connection: con_traffic</span></span>
+<span id="cb7-115"><a href="#cb7-115" aria-hidden="true" tabindex="-1"></a><span class="co">--| output.var: search_by_city</span></span>
+<span id="cb7-116"><a href="#cb7-116" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> city,</span>
+<span id="cb7-117"><a href="#cb7-117" aria-hidden="true" tabindex="-1"></a>       subject_race,</span>
+<span id="cb7-118"><a href="#cb7-118" aria-hidden="true" tabindex="-1"></a>       <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> n_stops,</span>
+<span id="cb7-119"><a href="#cb7-119" aria-hidden="true" tabindex="-1"></a>       <span class="fu">AVG</span>(<span class="cf">CASE</span> <span class="cf">WHEN</span> search_conducted <span class="op">=</span> <span class="dv">1</span> <span class="cf">THEN</span> <span class="dv">1</span> <span class="cf">ELSE</span> <span class="dv">0</span> <span class="cf">END</span>) <span class="kw">AS</span> search_rate</span>
+<span id="cb7-120"><a href="#cb7-120" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> (</span>
+<span id="cb7-121"><a href="#cb7-121" aria-hidden="true" tabindex="-1"></a>  <span class="kw">SELECT</span> <span class="st">'Oakland'</span> <span class="kw">AS</span> city, subject_race, search_conducted</span>
+<span id="cb7-122"><a href="#cb7-122" aria-hidden="true" tabindex="-1"></a>  <span class="kw">FROM</span> ca_oakland_2020_04_01</span>
 <span id="cb7-123"><a href="#cb7-123" aria-hidden="true" tabindex="-1"></a>  <span class="kw">UNION</span> <span class="kw">ALL</span></span>
-<span id="cb7-124"><a href="#cb7-124" aria-hidden="true" tabindex="-1"></a>  <span class="kw">SELECT</span> <span class="st">'San Francisco'</span> <span class="kw">AS</span> city, subject_race, search_conducted</span>
-<span id="cb7-125"><a href="#cb7-125" aria-hidden="true" tabindex="-1"></a>  <span class="kw">FROM</span> ca_san_francisco_2020_04_01</span>
-<span id="cb7-126"><a href="#cb7-126" aria-hidden="true" tabindex="-1"></a>) <span class="kw">AS</span> all_stops</span>
-<span id="cb7-127"><a href="#cb7-127" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> search_conducted <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
-<span id="cb7-128"><a href="#cb7-128" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> subject_race <span class="kw">IN</span> (<span class="st">'black'</span>, <span class="st">'white'</span>, <span class="st">'hispanic'</span>, <span class="st">'asian/pacific islander'</span>)</span>
-<span id="cb7-129"><a href="#cb7-129" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> city, subject_race</span>
-<span id="cb7-130"><a href="#cb7-130" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> city, search_rate <span class="kw">DESC</span>;</span>
-<span id="cb7-131"><a href="#cb7-131" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-132"><a href="#cb7-132" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-133"><a href="#cb7-133" aria-hidden="true" tabindex="-1"></a><span class="fu">### Plot 2: Overall search rate by city and race</span></span>
-<span id="cb7-134"><a href="#cb7-134" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-137"><a href="#cb7-137" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb7-138"><a href="#cb7-138" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: plot-city</span></span>
-<span id="cb7-139"><a href="#cb7-139" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 9</span></span>
-<span id="cb7-140"><a href="#cb7-140" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 5</span></span>
-<span id="cb7-141"><a href="#cb7-141" aria-hidden="true" tabindex="-1"></a>search_by_city <span class="sc">|&gt;</span></span>
-<span id="cb7-142"><a href="#cb7-142" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">subject_race =</span> <span class="fu">str_to_title</span>(subject_race)) <span class="sc">|&gt;</span></span>
-<span id="cb7-143"><a href="#cb7-143" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> city, <span class="at">y =</span> search_rate, <span class="at">fill =</span> subject_race)) <span class="sc">+</span></span>
-<span id="cb7-144"><a href="#cb7-144" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
-<span id="cb7-145"><a href="#cb7-145" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
-<span id="cb7-146"><a href="#cb7-146" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb7-147"><a href="#cb7-147" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Overall Search Rate by City and Race of Person Stopped"</span>,</span>
-<span id="cb7-148"><a href="#cb7-148" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"City police department"</span>,</span>
-<span id="cb7-149"><a href="#cb7-149" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Percent of stops with a search"</span>,</span>
-<span id="cb7-150"><a href="#cb7-150" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"Race of person stopped"</span>,</span>
-<span id="cb7-151"><a href="#cb7-151" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Source: Stanford Open Policing Project"</span></span>
-<span id="cb7-152"><a href="#cb7-152" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb7-153"><a href="#cb7-153" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
-<span id="cb7-154"><a href="#cb7-154" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-155"><a href="#cb7-155" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-156"><a href="#cb7-156" aria-hidden="true" tabindex="-1"></a>Plot 2 collapses across years and compares the overall search rate by city and race. In every city, Black people are searched most often: about 38% of stops in Oakland, 15.5% in San Francisco, and 9.1% in San Diego. Hispanic people have the second-highest rate in all three cities. The lowest rates belong to Asian/Pacific Islander and white people. They are nearly tied in Oakland (16.1% and 15.4%) and exactly tied in San Diego (2.8% each), while in San Francisco Asian/Pacific Islander people are lowest (1.8%). The gap between groups is largest in relative terms in San Francisco, where the Black search rate is about 5 times the white rate (15.5% versus 3.1%). In San Diego it is about 3 times (9.1% versus 2.8%), and in Oakland about 2.5 times (38.0% versus 15.4%), even though Oakland has the largest gap in percentage points (about 23 points). Overall, Oakland has the highest search rates for every group, and San Diego has the lowest.</span>
-<span id="cb7-157"><a href="#cb7-157" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-158"><a href="#cb7-158" aria-hidden="true" tabindex="-1"></a><span class="fu">### Table: Number of stops behind each rate</span></span>
-<span id="cb7-161"><a href="#cb7-161" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb7-162"><a href="#cb7-162" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: table-counts</span></span>
-<span id="cb7-163"><a href="#cb7-163" aria-hidden="true" tabindex="-1"></a>search_by_city <span class="sc">|&gt;</span></span>
-<span id="cb7-164"><a href="#cb7-164" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">n_stops =</span> <span class="fu">as.numeric</span>(n_stops),</span>
-<span id="cb7-165"><a href="#cb7-165" aria-hidden="true" tabindex="-1"></a>         <span class="at">search_rate =</span> scales<span class="sc">::</span><span class="fu">percent</span>(search_rate, <span class="at">accuracy =</span> <span class="fl">0.1</span>),</span>
-<span id="cb7-166"><a href="#cb7-166" aria-hidden="true" tabindex="-1"></a>         <span class="at">n_stops =</span> scales<span class="sc">::</span><span class="fu">comma</span>(n_stops)) <span class="sc">|&gt;</span></span>
-<span id="cb7-167"><a href="#cb7-167" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
-<span id="cb7-168"><a href="#cb7-168" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"City"</span>, <span class="st">"Race"</span>, <span class="st">"Number of stops"</span>, <span class="st">"Search rate"</span>),</span>
-<span id="cb7-169"><a href="#cb7-169" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Stops and search rates by city and race"</span></span>
-<span id="cb7-170"><a href="#cb7-170" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb7-171"><a href="#cb7-171" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-172"><a href="#cb7-172" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-173"><a href="#cb7-173" aria-hidden="true" tabindex="-1"></a>The table gives the number of stops behind each search rate. Every group has thousands of stops, even the smallest (Asian/Pacific Islander people in Oakland, with 8,099), so none of the rates is based on a tiny sample. The groups making up most stops differ by city. Black people account for the largest share of stops in Oakland (78,925 of about 128,900 stops, or roughly 61%), while white people account for the largest share in San Diego (162,226, about 46%) and San Francisco (372,318, about 47%). Black people are also stopped in large numbers in San Francisco (152,196 stops, about 19% of the total). These counts show how many stops were made, not how large each group is in the population, so they cannot say by themselves whether any group is stopped more than expected.</span>
-<span id="cb7-174"><a href="#cb7-174" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-175"><a href="#cb7-175" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary</span></span>
-<span id="cb7-176"><a href="#cb7-176" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-177"><a href="#cb7-177" aria-hidden="true" tabindex="-1"></a>I queried three SQL tables from the Stanford Open Policing Project (Oakland, San Diego, and San Francisco), combined them with <span class="in">`UNION ALL`</span>, and used <span class="in">`WHERE`</span>, <span class="in">`GROUP BY`</span>, <span class="in">`HAVING`</span>, <span class="in">`CASE WHEN`</span>, <span class="in">`YEAR()`</span>, and <span class="in">`ORDER BY`</span> to compute search rates by city, year, and race. The plots show that Black and Hispanic people were searched at higher rates than white people in all three cities, and that the size of the gap varied: it was largest in relative terms in San Francisco and largest in percentage points in Oakland. Search rates were stable or slightly falling in San Diego and San Francisco but rose in Oakland after 2015. These differences do not on their own show discrimination, because the data do not record why each stop happened or how often searches found contraband, and the three departments cover different years and may record searches differently.</span>
+<span id="cb7-124"><a href="#cb7-124" aria-hidden="true" tabindex="-1"></a>  <span class="kw">SELECT</span> <span class="st">'San Diego'</span> <span class="kw">AS</span> city, subject_race, search_conducted</span>
+<span id="cb7-125"><a href="#cb7-125" aria-hidden="true" tabindex="-1"></a>  <span class="kw">FROM</span> ca_san_diego_2020_04_01</span>
+<span id="cb7-126"><a href="#cb7-126" aria-hidden="true" tabindex="-1"></a>  <span class="kw">UNION</span> <span class="kw">ALL</span></span>
+<span id="cb7-127"><a href="#cb7-127" aria-hidden="true" tabindex="-1"></a>  <span class="kw">SELECT</span> <span class="st">'San Francisco'</span> <span class="kw">AS</span> city, subject_race, search_conducted</span>
+<span id="cb7-128"><a href="#cb7-128" aria-hidden="true" tabindex="-1"></a>  <span class="kw">FROM</span> ca_san_francisco_2020_04_01</span>
+<span id="cb7-129"><a href="#cb7-129" aria-hidden="true" tabindex="-1"></a>) <span class="kw">AS</span> all_stops</span>
+<span id="cb7-130"><a href="#cb7-130" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> search_conducted <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb7-131"><a href="#cb7-131" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> subject_race <span class="kw">IN</span> (<span class="st">'black'</span>, <span class="st">'white'</span>, <span class="st">'hispanic'</span>, <span class="st">'asian/pacific islander'</span>)</span>
+<span id="cb7-132"><a href="#cb7-132" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> city, subject_race</span>
+<span id="cb7-133"><a href="#cb7-133" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> city, search_rate <span class="kw">DESC</span>;</span>
+<span id="cb7-134"><a href="#cb7-134" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-135"><a href="#cb7-135" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-136"><a href="#cb7-136" aria-hidden="true" tabindex="-1"></a><span class="fu">### Plot 2: Overall search rate by city and race</span></span>
+<span id="cb7-137"><a href="#cb7-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-140"><a href="#cb7-140" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb7-141"><a href="#cb7-141" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-search-city</span></span>
+<span id="cb7-142"><a href="#cb7-142" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 9</span></span>
+<span id="cb7-143"><a href="#cb7-143" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 5</span></span>
+<span id="cb7-144"><a href="#cb7-144" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Overall share of police stops that involved a search in each city, by race of the person stopped."</span></span>
+<span id="cb7-145"><a href="#cb7-145" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Grouped bar chart with three cities on the x-axis and the percent of stops with a search on the y-axis, with bars for Asian/Pacific Islander, Black, Hispanic, and white people. Oakland has the tallest bars, with Black people at about 38 percent. San Francisco is next, with Black people at about 15.5 percent, and San Diego is lowest, with Black people at about 9 percent. In every city the Black bar is tallest and the white and Asian/Pacific Islander bars are shortest." </span></span>
+<span id="cb7-146"><a href="#cb7-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-147"><a href="#cb7-147" aria-hidden="true" tabindex="-1"></a>search_by_city <span class="sc">|&gt;</span></span>
+<span id="cb7-148"><a href="#cb7-148" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">subject_race =</span> <span class="fu">str_to_title</span>(subject_race)) <span class="sc">|&gt;</span></span>
+<span id="cb7-149"><a href="#cb7-149" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> city, <span class="at">y =</span> search_rate, <span class="at">fill =</span> subject_race)) <span class="sc">+</span></span>
+<span id="cb7-150"><a href="#cb7-150" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
+<span id="cb7-151"><a href="#cb7-151" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
+<span id="cb7-152"><a href="#cb7-152" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb7-153"><a href="#cb7-153" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Overall Search Rate by City and Race of Person Stopped"</span>,</span>
+<span id="cb7-154"><a href="#cb7-154" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"City police department"</span>,</span>
+<span id="cb7-155"><a href="#cb7-155" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Percent of stops with a search"</span>,</span>
+<span id="cb7-156"><a href="#cb7-156" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"Race of person stopped"</span>,</span>
+<span id="cb7-157"><a href="#cb7-157" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Source: Stanford Open Policing Project"</span></span>
+<span id="cb7-158"><a href="#cb7-158" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-159"><a href="#cb7-159" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb7-160"><a href="#cb7-160" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-161"><a href="#cb7-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-162"><a href="#cb7-162" aria-hidden="true" tabindex="-1"></a>Plot 2 collapses across years and compares the overall search rate by city and race. In every city, Black people are searched most often: about 38% of stops in Oakland, 15.5% in San Francisco, and 9.1% in San Diego. Hispanic people have the second-highest rate in all three cities. The lowest rates belong to Asian/Pacific Islander and white people. They are nearly tied in Oakland (16.1% and 15.4%) and exactly tied in San Diego (2.8% each), while in San Francisco Asian/Pacific Islander people are lowest (1.8%). The gap between groups is largest in relative terms in San Francisco, where the Black search rate is about 5 times the white rate (15.5% versus 3.1%). In San Diego it is about 3 times (9.1% versus 2.8%), and in Oakland about 2.5 times (38.0% versus 15.4%), even though Oakland has the largest gap in percentage points (about 23 points). Overall, Oakland has the highest search rates for every group, and San Diego has the lowest.</span>
+<span id="cb7-163"><a href="#cb7-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-164"><a href="#cb7-164" aria-hidden="true" tabindex="-1"></a><span class="fu">### Table: Number of stops behind each rate</span></span>
+<span id="cb7-167"><a href="#cb7-167" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb7-168"><a href="#cb7-168" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: table-counts</span></span>
+<span id="cb7-169"><a href="#cb7-169" aria-hidden="true" tabindex="-1"></a>search_by_city <span class="sc">|&gt;</span></span>
+<span id="cb7-170"><a href="#cb7-170" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">n_stops =</span> <span class="fu">as.numeric</span>(n_stops),</span>
+<span id="cb7-171"><a href="#cb7-171" aria-hidden="true" tabindex="-1"></a>         <span class="at">search_rate =</span> scales<span class="sc">::</span><span class="fu">percent</span>(search_rate, <span class="at">accuracy =</span> <span class="fl">0.1</span>),</span>
+<span id="cb7-172"><a href="#cb7-172" aria-hidden="true" tabindex="-1"></a>         <span class="at">n_stops =</span> scales<span class="sc">::</span><span class="fu">comma</span>(n_stops)) <span class="sc">|&gt;</span></span>
+<span id="cb7-173"><a href="#cb7-173" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb7-174"><a href="#cb7-174" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"City"</span>, <span class="st">"Race"</span>, <span class="st">"Number of stops"</span>, <span class="st">"Search rate"</span>),</span>
+<span id="cb7-175"><a href="#cb7-175" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Stops and search rates by city and race"</span></span>
+<span id="cb7-176"><a href="#cb7-176" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb7-177"><a href="#cb7-177" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb7-178"><a href="#cb7-178" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-179"><a href="#cb7-179" aria-hidden="true" tabindex="-1"></a><span class="fu">## Reference</span></span>
+<span id="cb7-179"><a href="#cb7-179" aria-hidden="true" tabindex="-1"></a>The table gives the number of stops behind each search rate. Every group has thousands of stops, even the smallest (Asian/Pacific Islander people in Oakland, with 8,099), so none of the rates is based on a tiny sample. The groups making up most stops differ by city. Black people account for the largest share of stops in Oakland (78,925 of about 128,900 stops, or roughly 61%), while white people account for the largest share in San Diego (162,226, about 46%) and San Francisco (372,318, about 47%). Black people are also stopped in large numbers in San Francisco (152,196 stops, about 19% of the total). These counts show how many stops were made, not how large each group is in the population, so they cannot say by themselves whether any group is stopped more than expected.</span>
 <span id="cb7-180"><a href="#cb7-180" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-181"><a href="#cb7-181" aria-hidden="true" tabindex="-1"></a>Pierson, Emma, Camelia Simoiu, Jan Overgoor, et al. 2020. "A Large-Scale Analysis of Racial Disparities in Police Stops Across the United States." *Nature Human Behaviour*, 1-10.</span>
+<span id="cb7-181"><a href="#cb7-181" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary</span></span>
 <span id="cb7-182"><a href="#cb7-182" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-185"><a href="#cb7-185" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb7-186"><a href="#cb7-186" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: disconnect</span></span>
-<span id="cb7-187"><a href="#cb7-187" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
-<span id="cb7-188"><a href="#cb7-188" aria-hidden="true" tabindex="-1"></a>DBI<span class="sc">::</span><span class="fu">dbDisconnect</span>(con_traffic)</span>
-<span id="cb7-189"><a href="#cb7-189" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-183"><a href="#cb7-183" aria-hidden="true" tabindex="-1"></a>I queried three SQL tables from the Stanford Open Policing Project (Oakland, San Diego, and San Francisco), combined them with <span class="in">`UNION ALL`</span>, and used <span class="in">`WHERE`</span>, <span class="in">`GROUP BY`</span>, <span class="in">`HAVING`</span>, <span class="in">`CASE WHEN`</span>, <span class="in">`YEAR()`</span>, and <span class="in">`ORDER BY`</span> to compute search rates by city, year, and race. The plots show that Black and Hispanic people were searched at higher rates than white people in all three cities, and that the size of the gap varied: it was largest in relative terms in San Francisco and largest in percentage points in Oakland. Search rates were stable or slightly falling in San Diego and San Francisco but rose in Oakland after 2015. These differences do not on their own show discrimination, because the data do not record why each stop happened or how often searches found contraband, and the three departments cover different years and may record searches differently.</span>
+<span id="cb7-184"><a href="#cb7-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-185"><a href="#cb7-185" aria-hidden="true" tabindex="-1"></a><span class="fu">## Reference</span></span>
+<span id="cb7-186"><a href="#cb7-186" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-187"><a href="#cb7-187" aria-hidden="true" tabindex="-1"></a>Pierson, Emma, Camelia Simoiu, Jan Overgoor, et al. 2020. "A Large-Scale Analysis of Racial Disparities in Police Stops Across the United States." *Nature Human Behaviour*, 1-10.</span>
+<span id="cb7-188"><a href="#cb7-188" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-191"><a href="#cb7-191" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb7-192"><a href="#cb7-192" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: disconnect</span></span>
+<span id="cb7-193"><a href="#cb7-193" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb7-194"><a href="#cb7-194" aria-hidden="true" tabindex="-1"></a>DBI<span class="sc">::</span><span class="fu">dbDisconnect</span>(con_traffic)</span>
+<span id="cb7-195"><a href="#cb7-195" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

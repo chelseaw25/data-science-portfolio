@@ -10,37 +10,39 @@ execute:
   warning: false
   message: false
 ---
-## My Ethical Dilemma 
+## The ethical dilemma
 
-COMPAS is a software made by Northpoint that scores defendants on the likelihood of them reoffencing.A defendant's answers to 137 questions, plus their criminal record, are turned into a score from 1 (low risk) to 10 (high risk). In some states, judges see these scores when they decide on bail and sentences (Angwin et al., 2016).  
+COMPAS is software made by Northpointe that scores defendants on the likelihood that they will reoffend. A defendant's answers to 137 questions, plus their criminal record, are turned into a score from 1 (low risk) to 10 (high risk). In some states, judges see these scores when they decide on bail and sentences (Angwin et al., 2016).
 
-The data science component here is the predictive model and the dilemma is that ProPublic found that errors fell unevenly by race. For example, in Broward County, Florida, Black defendents who did not reoffend where labeled "high risk" more often than their white counterparts. 
+The data science component here is the predictive model. The dilemma is that ProPublica found that its errors fell unevenly by race. In Broward County, Florida, about 45% of Black defendants who did not reoffend within two years were labeled higher risk, compared with about 23% of white defendants who did not reoffend. White defendants who did reoffend were labeled low risk about 48% of the time, compared with about 28% for Black defendants who reoffended (Angwin et al., 2016). Northpointe disagreed with this conclusion. It argued that COMPAS is fair because a given score means about the same chance of reoffending for Black and white defendants (Dieterich et al., 2016).
 
-## Item #1: Race as a variable
+## Race as a variable
 
-COMPAS does not ask about race, but Northpointe told Problublica that the formula it uses includes factors like education level and if the persn holds a job. (Angiwn et al.,2016) Northpointe's report says the inputs include prior arrests, age, and a "vocational education scale". In Broward, defendands has more prior arrests and were younger (Dieterich et al. 2016). In my opinion, these inputs can be stand ins for race. They relfect unequal policing and unequal access to jobs and schools. 
+COMPAS does not ask about race, but Northpointe told ProPublica that the formula it uses includes factors like education level and whether the person holds a job (Angwin et al., 2016). Northpointe's report says the inputs include prior arrests, age, and a "vocational education scale". In Broward, defendants had more prior arrests and were younger (Dieterich et al., 2016). In my opinion, these inputs can be stand-ins for race. They reflect unequal policing and unequal access to jobs and schools.
 
-## Item #2: How the data was collected
+## How the data was collected
 
 The outcome COMPAS predicts is a new arrest, not a new crime (Dieterich et al., 2016). Arrests depend on where police patrol and who they stop. If one group is watched more closely, it will have more arrests, and the model will treat that group as riskier. The study also covers only one county in Florida in 2013 and 2014, so we cannot assume the results apply everywhere (Angwin et al., 2016).
 
-## Item #3: Data being used in unintended ways
+## Data used in unintended ways
 
-ProPublic reports that the creator of COMPAS, Tim Brennan, did not originally design it to be used for sentenceing. He claimed he later "softened" on that idea (Angwin et al., 2016). Still, judges in several states see the scored during sentencing. A tool build to guide treatment and supervision ended up impacting people's prison sentences. 
+ProPublica reports that the creator of COMPAS, Tim Brennan, did not originally design it to be used for sentencing. He said he later "softened" on that idea (Angwin et al., 2016). Still, judges in several states see the scores during sentencing. A tool built to guide treatment and supervision ended up affecting people's prison sentences.
 
-## Item #4: Making better-informed decisions
+## Empowering others to make informed decisions
 
-COMPAS fails this principle in a couple ways. First, the formula is a secret Northpointe told ProPublica only the basics of what goes into the score, such as education level and whether the person has a job. It said the exact calculations are proprietary and would not share them (Angwin et al., 2016). So a defendant cannot see how much each answer counts toward their score. Second, the affected peple don't know about the score until it matters. ProPublica mentions Paul Zilly, who first heard about his score during his sentencing hearing in Wisconsin, when a lot was already riding on it (Angwin et al., 2016).
+A good data tool should help the people who rely on it, and the people it affects, make informed decisions. COMPAS falls short of this in a couple of ways.
 
-## Why it Matters? 
-Who benefits?
-Northpointe benefits from the profit, along side courts as the scores give them a cheap and fast way to make decisions when prisons are crowded and budgets are tight. (Angwin et al., 2016). This is the "profit (for a few)" and "efficiency (amidst scarcity)" from Data Feminism.
+First, the formula is a secret. Northpointe told ProPublica only the basics of what goes into the score, such as education level and whether the person has a job. It said the exact calculations are proprietary and would not share them (Angwin et al., 2016). So a defendant cannot see how much each answer counts toward their score, and a lawyer cannot challenge it. Judges, who are supposed to weigh the score, cannot judge how reliable it is either, and the public cannot tell whether the tool is fair.
 
-Who is harmed?
-Black defendants who are labeled high risk incorrectly may face longer sentences or higher bail. Everyone faces harm if they cannot see/challenge the score. 
+Second, the people affected do not know about the score until it matters. ProPublica describes Paul Zilly, who first heard about his score during his sentencing hearing in Wisconsin, when a lot was already riding on it (Angwin et al., 2016). Informed decisions by defendants, judges, and the public all require that they can see what the score is and how it was made.
 
-Power 
-A private company's hidden formula influences decisions about people's freedom, and the people affected have no say. This is the "surveillance (of the minoritized)" in the quote. The disagreement shows that "fair" depends on who chooses the definition, and the people judged by the tool are not the ones choosing.
+## Who benefits, who is harmed, and who has power
+
+**Who benefits?** Northpointe is a for-profit company, so it benefits from selling COMPAS, although the sources I read do not say how much it earns from the tool. Courts also benefit, because the scores give them a cheap and fast way to make decisions when prisons are crowded and budgets are tight (Angwin et al., 2016). This fits the "profit (for a few)" and "efficiency (amidst scarcity)" that D'Ignazio and Klein (2020) describe in *Data Feminism* as the goals data science often serves.
+
+**Who is harmed?** Black defendants who are incorrectly labeled high risk may face longer sentences or higher bail. Everyone is harmed if they cannot see or challenge the score.
+
+**Who has power?** A private company's hidden formula influences decisions about people's freedom, and the people affected have no say. This is the "surveillance (of the minoritized)" that D'Ignazio and Klein (2020) write about. The disagreement between ProPublica and Northpointe shows that "fair" depends on who chooses the definition, and the people judged by the tool are not the ones choosing.
 
 ## References
 Angwin, J., Larson, J., Mattu, S., & Kirchner, L. (2016, May 23). Machine bias. ProPublica. https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing

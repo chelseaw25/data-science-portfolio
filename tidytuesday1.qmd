@@ -17,8 +17,13 @@ execute:
 This dataset comes from the [TidyTuesday project](https://github.com/rfordatascience/tidytuesday/blob/main/data/2025/2025-03-18/readme.md) (week of March 18, 2025). It contains information on palm tree traits from around the world, like leaf number and stem height. The plot shows how number of leaves varies across palm tribes.
 
 ## Plot
+``` {r}
+#| label: fig-palm-leaves
+#| fig-cap: "Average maximum number of leaves for each palm tribe. Palm tribes with data on leaf number are shown, ordered from fewest to most leaves."
+#| fig-alt: "Horizontal bar chart with 28 palm tribes listed on the y-axis and the average maximum number of leaves on the x-axis. Bars are sorted from shortest at the bottom to longest at the top. Phoeniceae has the longest bar at about 44 leaves, followed by Corypheae at about 40 and Borasseae at about 33. Irarteeae has the shortest bar at about 6 leaves, followed by Chamaedoreeae at about 7."
+#| fig-height: 7
 
-```{r}
+
 library(tidyverse)
 
 palmtrees <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-03-18/palmtrees.csv')
@@ -36,6 +41,12 @@ palmtrees |>
   ) +
   theme_minimal()
 ```
+
+## What the plot shows
+
+@fig-palm-leaves shows a wide range across tribes. Phoeniceae (the tribe that includes date palms) has the highest average, at roughly 44 leaves, followed by Corypheae and Borasseae. At the other end, Irarteeae and Chamaedoreeae average fewer than 8 leaves.
+
+Some caution is needed. About half of the species in the data have no recorded `max_leaf_number`, so these averages use only the species that do. A few tribes are also represented by only one or two species, so their averages could change a lot with more data. Because of this, the plot is best read as a rough comparison between tribes, not a precise ranking.
 
 ## Data source
 

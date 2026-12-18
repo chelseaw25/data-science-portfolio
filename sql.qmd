@@ -71,9 +71,12 @@ ORDER BY city, year, subject_race;
 ### Plot 1: Search rate over time
 
 ```{r}
-#| label: plot-time
+#| label: fig-search-time
 #| fig-width: 9
 #| fig-height: 5
+#| fig-cap: "Share of police stops that involved a search each year, by race of the person stopped, in Oakland, San Diego, and San Francisco."
+#| fig-alt: "Line chart with year on the x-axis and the percent of stops with a search on the y-axis, in three panels for Oakland, San Diego, and San Francisco, with one line each for Black, Hispanic, and white people stopped. Black people have the highest search rate in nearly every year and white people the lowest. Oakland has the highest rates, with Black rates between about 33 and 42 percent. San Diego rates are lower and fairly flat, with Black rates around 8 to 10 percent. In San Francisco the Black rate stays between about 14 and 18 percent while the Hispanic rate falls from about 15 percent to about 5 percent."
+
 search_by_year |>
   mutate(subject_race = str_to_title(subject_race)) |>
   ggplot(aes(x = year, y = search_rate, color = subject_race)) +
@@ -125,9 +128,12 @@ ORDER BY city, search_rate DESC;
 ### Plot 2: Overall search rate by city and race
 
 ```{r}
-#| label: plot-city
+#| label: fig-search-city
 #| fig-width: 9
 #| fig-height: 5
+#| fig-cap: "Overall share of police stops that involved a search in each city, by race of the person stopped."
+#| fig-alt: "Grouped bar chart with three cities on the x-axis and the percent of stops with a search on the y-axis, with bars for Asian/Pacific Islander, Black, Hispanic, and white people. Oakland has the tallest bars, with Black people at about 38 percent. San Francisco is next, with Black people at about 15.5 percent, and San Diego is lowest, with Black people at about 9 percent. In every city the Black bar is tallest and the white and Asian/Pacific Islander bars are shortest." 
+
 search_by_city |>
   mutate(subject_race = str_to_title(subject_race)) |>
   ggplot(aes(x = city, y = search_rate, fill = subject_race)) +

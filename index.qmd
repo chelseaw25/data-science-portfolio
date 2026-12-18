@@ -14,6 +14,16 @@ about:
 
 Hi, I'm Chelsea! I'm a sophomore at Pomona College majoring in economics and thinking about adding a minor in data science. I live in New Jersey pretty close to Rutgers University!
 
+## My Work 
+- [Palm Tree Traits](tidytuesday1.qmd): how the maximum number of leaves differs across groups of palm species.
+- [Penguin Body Measurements](tidytuesday2.qmd): how flipper length and body mass are related in Antarctic penguins.
+- [Emily Dickinson's Poems](textanalysis.qmd): a text analysis of the themes and dashes in her poems.
+- [Shuffled Playlist Simulation](estimate.qmd): a simulation of how often a shuffled playlist plays the same artist twice in a row.
+- [Police Stop Search Rates (SQL)](sql.qmd): search rates in police stops by race in three California cities.
+- [Data Ethics: COMPAS](ethics.qmd): an essay on the ethics of a criminal risk score used in courts.
+- [Presentation: Penguins](finalpres.qmd): a short slide presentation on the penguin analysis.
+
+
 ## Interests
 
 Outside of academics, I love to go thrifting with my friends and listen to music!.
