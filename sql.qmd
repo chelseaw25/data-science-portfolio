@@ -76,7 +76,7 @@ ORDER BY city, year, subject_race;
 #| fig-height: 5
 #| fig-cap: "Share of police stops that involved a search each year, by race of the person stopped, in Oakland, San Diego, and San Francisco."
 #| fig-alt: "Line chart with year on the x-axis and the percent of stops with a search on the y-axis, in three panels for Oakland, San Diego, and San Francisco, with one line each for Black, Hispanic, and white people stopped. Black people have the highest search rate in nearly every year and white people the lowest. Oakland has the highest rates, with Black rates between about 33 and 42 percent. San Diego rates are lower and fairly flat, with Black rates around 8 to 10 percent. In San Francisco the Black rate stays between about 14 and 18 percent while the Hispanic rate falls from about 15 percent to about 5 percent."
-
+library(tidyverse)
 search_by_year |>
   mutate(subject_race = str_to_title(subject_race)) |>
   ggplot(aes(x = year, y = search_rate, color = subject_race)) +

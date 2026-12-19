@@ -1,5 +1,7 @@
 ---
-title: "Does a Shuffled Playlist Repeat Artists?"
+title: "Shuffled Playlist Simulation"
+description: |
+  How often does a shuffled playlist play the same artist twice in a row?
 author: "Chelsea Williams"
 date: November 5th, 2026
 format:
@@ -13,23 +15,26 @@ execute:
 
 ## Plan
 
-In this project I estimate the probability that a shuffled playlist plays two songs by the same artist back to back. This is hard to calculate by hand because artists have very different numbers of songs, and those numbers differ across genres. I use real Spotify data to build a pool of songs for each genre. Then I simulate many random playlists of different lengths and record how often an artist repeats in a row. I compare the six genres to see where repeats are most likely.
+In this analysis I estimate the probability that a shuffled playlist plays two songs by the same artist back to back. This is hard to calculate by hand because artists have very different numbers of songs, and those numbers differ across genres. I use real Spotify data to build a pool of songs for each genre. Then I simulate many random playlists of different lengths and record how often an artist repeats in a row. I compare the six genres to see where repeats are most likely.
 
 ## Data Source
 
-The data are `spotify_songs.csv` from TidyTuesday, week of 2020-01-21:
-<https://github.com/rfordatascience/tidytuesday/tree/master/data/2020/2020-01-21>.
-The original source is Spotify. The song information was pulled from Spotify's Web API using the `spotifyr` R package, and each song is labeled with the genre of the Spotify playlist it appeared in.
+Where I got the data: the file `spotify_songs.csv` from TidyTuesday, [Spotify Songs, week of January 21, 2020](https://github.com/rfordatascience/tidytuesday/tree/master/data/2020/2020-01-21).
+
+Original source: the song and playlist information comes from Spotify. It was pulled from Spotify's Web API with the `spotifyr` R package (Thompson, C., Parry, J., Phipps, D., & Wolff, T., <https://github.com/charlie86/spotifyr>), and each song is labeled with the genre of the Spotify playlist it appeared in.
 
 ## Setup and Data
 
 ```{r}
 #| label: setup
 library(tidyverse)
+# Set a seed so the random simulation gives the same results every time
 set.seed(2026)
 
+# Read in the Spotify song data (the file is stored in this repository)
 songs_raw <- read_csv("spotify_songs.csv")
 
+# Look at the columns in the original data
 glimpse(songs_raw)
 ```
 
@@ -38,10 +43,13 @@ Each row is a song appearing in a playlist. I use the variables `track_artist` a
 ```{r}
 #| label: clean-data
 songs <- songs_raw |>
-  filter(!is.na(track_artist))|>
-  distinct(playlist_genre, track_id, .keep_all = TRUE)|>
+  # Drop songs with no artist listed
+  filter(!is.na(track_artist)) |>
+  # Keep each song only once per genre
+  distinct(playlist_genre, track_id, .keep_all = TRUE) |>
   select(playlist_genre, track_id, track_artist)
 
+# For each genre: number of songs, number of distinct artists, and songs per artist
 genre_summary <- songs |>
   group_by(playlist_genre) |>
   summarize(
@@ -62,7 +70,8 @@ The table shows, for each genre, how many songs and how many distinct artists ar
 #| fig-cap: "Average number of songs per artist in each genre's song pool."
 #| fig-alt: "Bar chart of the average number of songs per artist for six genres, ordered from lowest to highest. Pop is lowest at about 2.1 songs per artist, followed by Latin at 2.1, EDM at 2.2, R&B at 2.4, rap at 2.5, and rock highest at about 2.8."
 genre_summary |>
-  ggplot(aes(x = reorder(playlist_genre, songs_per_artist),
+  # fct_reorder() sorts the genres by songs per artist so the bars are ordered
+  ggplot(aes(x = fct_reorder(playlist_genre, songs_per_artist),
              y = songs_per_artist, fill = playlist_genre)) +
   geom_col(show.legend = FALSE) +
   labs(
@@ -93,13 +102,19 @@ estimate_prob <- function(artists, n, reps = 2000) {
   mean(results)
 }
 
-# A list with one vector of artists per genre
-artists_by_genre <- split(songs$track_artist, songs$playlist_genre)
+# A named list with one vector of artists per genre
+artists_by_genre <- songs |>
+  # Collect the artists of each genre's songs into one list entry per genre
+  group_by(playlist_genre) |>
+  summarize(artists = list(track_artist)) |>
+  # Turn the two columns into a named list (genre name -> vector of artists)
+  deframe()
 
 sim_results <- expand_grid(
   genre = names(artists_by_genre),
   n = seq(10, 200, by = 10)
 ) |>
+  # For each genre and playlist length, estimate the probability of a repeat
   mutate(prob = map2_dbl(genre, n, ~ estimate_prob(artists_by_genre[[.x]], .y)))
 
 head(sim_results)
@@ -124,11 +139,12 @@ sim_results |>
 
 ```{r}
 #| label: summary-values
+# Pull out the highest and lowest genres at a playlist length of 100 for the text below
 at_100 <- sim_results |> filter(n == 100) |> arrange(desc(prob))
-top_genre <- at_100$genre[1]
-top_prob <- round(at_100$prob[1], 2)
-low_genre <- at_100$genre[nrow(at_100)]
-low_prob <- round(at_100$prob[nrow(at_100)], 2)
+top_genre <- at_100 |> slice_head(n = 1) |> pull(genre)
+top_prob  <- at_100 |> slice_head(n = 1) |> pull(prob) |> round(2)
+low_genre <- at_100 |> slice_tail(n = 1) |> pull(genre)
+low_prob  <- at_100 |> slice_tail(n = 1) |> pull(prob) |> round(2)
 ```
 
 

@@ -1,5 +1,7 @@
 ---
 title: "Emily Dickinson's Poems"
+description: |
+  A text analysis of themes and dashes in Emily Dickinson's poems
 author: Chelsea Williams
 date: October 14th, 2026
 format:
@@ -12,26 +14,20 @@ execute:
 
 ## Introduction
 
-Emily Dickinson wrote short poems about broad subjects and used dashes frequently (`--`).
-I used string functions and regular expressions to ask:
+Emily Dickinson wrote short poems about broad subjects and used dashes frequently (`--`). I used string functions and regular expressions in R to ask:
 
 1. Which themes (death, love, nature, God) show up most often in her poems?
 2. Does her use of dashes differ across the three groups of poem files in the data?
 
-## Data source
+## About the data
 
-R package: `DickinsonPoems` by Nicholas Horton, available at
-  <https://github.com/Amherst-Statistics/DickinsonPoems> and installed with
-  `devtools::install_github("Amherst-Statistics/DickinsonPoems")`.
-Original source: the Project Gutenberg edition of Emily Dickinson's poems,
-  <https://www.gutenberg.org/files/12242/12242-h/12242-h.htm>.
-* Each poem is stored as its own text file (like `gutenberg1.txt001`). I call the digit
-  after "gutenberg" the "file group" (1, 2, or 3).
+The poems come from the R package `DickinsonPoems`, which stores each poem as its own text file. The package is built from the Project Gutenberg edition of her poems, an early edition edited by two of her friends, Mabel Loomis Todd and T. W. Higginson. Project Gutenberg notes that the editors changed some of her punctuation to fit the conventions of the time, and that her dashes often became commas and semicolons. This matters for my second question, and I come back to it in the conclusion.
+
+The files have names like `gutenberg1.txt001`. I call the digit right after "gutenberg" the **file group** (1, 2, or 3). A file group is simply a batch of poem files that share the same digit in their names. I did not investigate why the package splits the files this way, so I treat the groups only as three batches of poems. The table below shows that the groups are very different sizes.
 
 ## Reading in the data
 
-The regular expression `(?<=gutenberg)\\d` uses a **lookbehind**
-to grab the digit that comes right after "gutenberg" in the file name.
+The regular expression `(?<=gutenberg)\\d` uses a **lookbehind** to grab the digit that comes right after "gutenberg" in the file name. Each poem's lines are joined into one block of text, and `str_count()` counts the dashes in it.
 
 ```{r}
 #| label: read-poems
@@ -40,34 +36,56 @@ library(DickinsonPoems)
 
 poems <- tibble(file = list_poems()) |>
   mutate(
+    # Join the lines of each poem into one string
     text = map_chr(file, \(f) str_flatten(get_poem(f), collapse = "\n")),
+    # Pull out the digit after "gutenberg" in the file name
     group = str_c("File group ", str_extract(file, "(?<=gutenberg)\\d")),
+    # Count how many dashes (--) each poem has
     n_dashes = str_count(text, "--")
   )
 
-head(poems)
+# Number of poems in each file group
+poems |>
+  count(group) |>
+  knitr::kable(
+    col.names = c("File group", "Number of poems"),
+    caption = "Number of poems in each file group"
+  )
+
+# A first look at the data (the full text column is left out because it is long)
+poems |>
+  select(file, group, n_dashes) |>
+  head()
 ```
+
+There are 438 poems in total. Most of them (395) are in file group 3, while groups 1 and 2 have only 25 and 18 poems.
 
 ## Question 1: Which themes show up most?
 
-For each theme I wrote a regular expression of related words. `(?i)` makes it ignore
-capital letters, and `\\b` marks a word boundary so that "die" can't inside a
-longer word. `str_detect()` checks whether each poem contains a match, and the average
-of those TRUE/FALSE values is the share of poems with that theme.
+For each theme I wrote a regular expression of related words. `(?i)` makes it ignore capital letters, and `\\b` marks a word boundary, so that, for example, "die" is not matched inside a longer word like "soldier". `str_detect()` checks whether each poem contains a match, and the average of those TRUE/FALSE values is the share of poems with that theme.
 
 ```{r}
 #| label: themes
 themes <- poems |>
   summarise(
+    # Each share is the proportion of poems with at least one matching word
     Death = mean(str_detect(text, "(?i)\\b(death|die|dies|died|dying|dead|grave)\\b")),
     Love = mean(str_detect(text, "(?i)\\b(love|loved|loves|lover)\\b")),
     Nature = mean(str_detect(text, "(?i)\\b(bee|bees|bird|birds|flower|flowers|sun|snow|wind)\\b")),
     God = mean(str_detect(text, "(?i)\\b(god|heaven|angel|angels|eternity)\\b"))
   ) |>
+  # Reshape from one row of four columns to four rows
   pivot_longer(everything(), names_to = "theme", values_to = "share") |>
+  # Order the themes by share so the bars are sorted in the plot
   mutate(theme = fct_reorder(theme, share))
 
 themes
+
+# Values used in the text below the plot
+top_theme     <- themes |> slice_max(share, n = 1) |> pull(theme) |> as.character()
+top_theme_pct <- themes |> slice_max(share, n = 1) |> mutate(pct = round(100 * share)) |> pull(pct)
+low_theme     <- themes |> slice_min(share, n = 1) |> pull(theme) |> as.character()
+low_theme_pct <- themes |> slice_min(share, n = 1) |> mutate(pct = round(100 * share)) |> pull(pct)
 ```
 
 ```{r}
@@ -85,24 +103,27 @@ ggplot(themes, aes(x = share, y = theme)) +
   )
 ```
 
-**What the plot shows.** Each bar is the percent of poems that contain at least one word
-from that theme, with the most common theme at the top. The most common theme is
-**`r as.character(themes$theme[which.max(themes$share)])`**, which appears in
-`r round(100 * max(themes$share))`% of the poems. The least common is
-**`r as.character(themes$theme[which.min(themes$share)])`**, at
-`r round(100 * min(themes$share))`%. This is a rough measure, because a poem can use the
-word "grave" without being mainly about death.
+**What the plot shows.** Each bar is the percent of poems that contain at least one word from that theme, with the most common theme at the top. The most common theme is **`r top_theme`**, which appears in `r top_theme_pct`% of the poems. The least common is **`r low_theme`**, at `r low_theme_pct`%. This is a rough measure, because a poem can use the word "grave" without being mainly about death.
 
-## Question 2: Does the dashes differ across file groups?
+## Question 2: Do dashes differ across file groups?
+
+Now I compare the average number of dashes per poem in each file group.
 
 ```{r}
 #| label: dashes
 dash_by_group <- poems |>
   group_by(group) |>
   summarise(avg_dashes = mean(n_dashes)) |>
+  # Order the groups by their average so the bars are sorted
   mutate(group = fct_reorder(group, avg_dashes))
 
 dash_by_group
+
+# Values used in the text below the plot
+most_dash_group  <- dash_by_group |> slice_max(avg_dashes, n = 1) |> pull(group) |> as.character()
+most_dash_avg    <- dash_by_group |> slice_max(avg_dashes, n = 1) |> pull(avg_dashes) |> round(1)
+least_dash_group <- dash_by_group |> slice_min(avg_dashes, n = 1) |> pull(group) |> as.character()
+least_dash_avg   <- dash_by_group |> slice_min(avg_dashes, n = 1) |> pull(avg_dashes) |> round(1)
 ```
 
 ```{r}
@@ -119,17 +140,14 @@ ggplot(dash_by_group, aes(x = group, y = avg_dashes)) +
   )
 ```
 
-**What the plot shows.** Each bar is the average number of dashes (`--`) per poem in one
-file group, ordered from lowest to highest. The group with the most dashes is
-**`r as.character(dash_by_group$group[which.max(dash_by_group$avg_dashes)])`**, at about
-`r round(max(dash_by_group$avg_dashes), 1)` per poem. The group with the fewest is
-**`r as.character(dash_by_group$group[which.min(dash_by_group$avg_dashes)])`**, at about
-`r round(min(dash_by_group$avg_dashes), 1)`. If the bars are close, the dash is a steady
-habit across her poems, and if they differ a lot, the groups are quite different in style.
+**What the plot shows.** Each bar is the average number of dashes (`--`) per poem in one file group, ordered from lowest to highest. The group with the most dashes is **`r most_dash_group`**, at about `r most_dash_avg` per poem. The group with the fewest is **`r least_dash_group`**, at about `r least_dash_avg`. The three bars are fairly close, and every group averages less than one dash per poem, so the dash looks like a steady habit and not something that differs strongly across the groups. Groups 1 and 2 contain very few poems, so their averages could change a lot with a few more poems.
 
 ## Conclusion
 
-Her poems return to a few big themes, and the dash is a regular part of her style. A
-limitation is that my keyword lists were chosen by hand, so they miss words I
-didn't think of. The text for each poem also includes its title and number, which might
-add extra matches.
+Her poems return to a few big themes, with nature, death, and God appearing much more often than love in my keyword counts. Dashes show up in about half of the poems and at similar rates across the file groups. There are several limitations. My keyword lists were chosen by hand, so they miss words I didn't think of. The text for each poem also includes its title and number, which might add extra matches. Finally, this is an early edition in which the editors changed some of Dickinson's punctuation, so the dash counts describe the edited poems and may understate how much she used dashes herself.
+
+## Sources
+
+Where I got the data: Horton, N. J. *DickinsonPoems*: Ingest Emily Dickinson poems (using Project Gutenberg version). R package, version 0.2.0. <https://github.com/Amherst-Statistics/DickinsonPoems>. Installed with `devtools::install_github("Amherst-Statistics/DickinsonPoems")`.
+
+Original source: Dickinson, E. (2004). *Poems by Emily Dickinson, Three Series, Complete* (M. L. Todd & T. W. Higginson, Eds.; Project Gutenberg eBook #12242). Project Gutenberg. <https://www.gutenberg.org/ebooks/12242>. The original editions were published between 1890 and 1896.

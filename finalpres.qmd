@@ -1,5 +1,5 @@
 ---
-title: "Final Presentation"
+title: "Do Longer Flippers Mean Heavier Penguins?"
 subtitle: "Palmer Penguins, flipper length and body mass"
 author: "Chelsea Williams"
 date: "December 11, 2026"
@@ -15,22 +15,28 @@ execute:
   message: false
 ---
 
+## The question
+
 ```{r}
 #| label: setup
 #| include: false
 library(tidyverse)
 
-
+# Read the TidyTuesday penguin data (July 28, 2020)
 penguins <- read_csv("https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2020/2020-07-28/penguins.csv")
 
-
+# Keep only penguins that have both measurements
 penguins_clean <- penguins |>
   drop_na(flipper_length_mm, body_mass_g)
 
 # Numbers used in the slides
 n_all   <- nrow(penguins)
 n_clean <- nrow(penguins_clean)
-r_all   <- round(cor(penguins_clean$flipper_length_mm, penguins_clean$body_mass_g), 2)
+# Correlation between flipper length and body mass
+r_all <- penguins_clean |>
+  summarize(r = cor(flipper_length_mm, body_mass_g)) |>
+  pull(r) |>
+  round(2)
 
 # Average flipper length and body mass for each species
 species_summary <- penguins_clean |>
@@ -40,17 +46,24 @@ species_summary <- penguins_clean |>
     avg_flipper = round(mean(flipper_length_mm), 0),
     avg_mass = round(mean(body_mass_g), 0)
   )
+
+# Average flipper length and body mass for Gentoo penguins (used on the "What it shows" slide)
+gentoo_flipper <- species_summary |>
+  filter(species == "Gentoo") |>
+  pull(avg_flipper)
+
+gentoo_mass <- species_summary |>
+  filter(species == "Gentoo") |>
+  pull(avg_mass) |>
+  scales::comma()
 ```
-
-
-## The question
 
 **Do penguins with longer flippers also weigh more?**
 
 And is that true for all three species?
 
 ::: notes
-My question is simple: if I know how long a penguin's flipper is, does that tell me anything about how much it weighs? And does that work the same way for Adelie, Chinstrap, and Gentoo penguins, or do the species differ?
+Hi everyone, I'm Chelsea. Today I'm looking at penguins, and whether penguins with longer flippers also weigh more. My question is simple: if I know how long a penguin's flipper is, does that tell me anything about how much it weighs? And does that work the same way for Adelie, Chinstrap, and Gentoo penguins, or do the species differ?
 :::
 
 ## The data
@@ -95,7 +108,7 @@ Each dot is one penguin. Going right means a longer flipper, going up means a he
 ## What it shows
 
 - **Longer flippers go with heavier penguins.** Overall correlation: **`r r_all`** (1 would be a perfect match)
-- **Gentoo are the biggest:** about `r species_summary$avg_flipper[species_summary$species == "Gentoo"]` mm flippers and `r species_summary$avg_mass[species_summary$species == "Gentoo"]` g
+- **Gentoo are the biggest:** about `r gentoo_flipper` mm flippers and `r gentoo_mass` g
 - **Adelie and Chinstrap are similar:** about 190 to 196 mm flippers and 3,700 g
 - **Inside each species** the trend is still upward, just weaker
 
@@ -114,7 +127,7 @@ Two things stand out. First, yes: longer flippers go with heavier penguins. The 
 So my answer is yes: flipper length tells us a lot about weight. But I want to be careful about two things. First, the overall pattern looks even stronger partly because the species are so different from each other. Within a species the relationship is weaker. Second, this is an association. I'm not saying longer flippers cause a penguin to weigh more. Both probably come from the penguin simply being bigger. If I had more time, I'd look at sex and bill measurements too. Thank you, and I'm happy to take questions.
 :::
 
-## Sources {.smaller}
+## Sources 
 
 - TidyTuesday, July 28, 2020: github.com/rfordatascience/tidytuesday
 - Gorman, K. B., Williams, T. D., & Fraser, W. R. (2014). Ecological sexual dimorphism and environmental variability within a community of Antarctic penguins (genus *Pygoscelis*). *PLoS ONE*, 9(3), e90081.

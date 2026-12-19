@@ -7,6 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Chelsea Williams">
+<meta name="description" content="A text analysis of themes and dashes in Emily Dickinson’s poems">
 
 <title>Emily Dickinson’s Poems – Chelsea Williams</title>
 <style>
@@ -195,11 +196,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
-  <li><a href="#data-source" id="toc-data-source" class="nav-link" data-scroll-target="#data-source">Data source</a></li>
+  <li><a href="#about-the-data" id="toc-about-the-data" class="nav-link" data-scroll-target="#about-the-data">About the data</a></li>
   <li><a href="#reading-in-the-data" id="toc-reading-in-the-data" class="nav-link" data-scroll-target="#reading-in-the-data">Reading in the data</a></li>
   <li><a href="#question-1-which-themes-show-up-most" id="toc-question-1-which-themes-show-up-most" class="nav-link" data-scroll-target="#question-1-which-themes-show-up-most">Question 1: Which themes show up most?</a></li>
-  <li><a href="#question-2-does-the-dashes-differ-across-file-groups" id="toc-question-2-does-the-dashes-differ-across-file-groups" class="nav-link" data-scroll-target="#question-2-does-the-dashes-differ-across-file-groups">Question 2: Does the dashes differ across file groups?</a></li>
+  <li><a href="#question-2-do-dashes-differ-across-file-groups" id="toc-question-2-do-dashes-differ-across-file-groups" class="nav-link" data-scroll-target="#question-2-do-dashes-differ-across-file-groups">Question 2: Do dashes differ across file groups?</a></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  <li><a href="#sources" id="toc-sources" class="nav-link" data-scroll-target="#sources">Sources</a></li>
   </ul>
 </nav>
     </div>
@@ -211,6 +213,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h1 class="title">Emily Dickinson’s Poems</h1>
 </div>
 
+<div>
+  <div class="description">
+    <p>A text analysis of themes and dashes in Emily Dickinson’s poems</p>
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -239,19 +246,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>Emily Dickinson wrote short poems about broad subjects and used dashes frequently (<code>--</code>). I used string functions and regular expressions to ask:</p>
+<p>Emily Dickinson wrote short poems about broad subjects and used dashes frequently (<code>--</code>). I used string functions and regular expressions in R to ask:</p>
 <ol type="1">
 <li>Which themes (death, love, nature, God) show up most often in her poems?</li>
 <li>Does her use of dashes differ across the three groups of poem files in the data?</li>
 </ol>
 </section>
-<section id="data-source" class="level2">
-<h2 class="anchored" data-anchor-id="data-source">Data source</h2>
-<p>R package: <code>DickinsonPoems</code> by Nicholas Horton, available at <a href="https://github.com/Amherst-Statistics/DickinsonPoems" class="uri">https://github.com/Amherst-Statistics/DickinsonPoems</a> and installed with <code>devtools::install_github("Amherst-Statistics/DickinsonPoems")</code>. Original source: the Project Gutenberg edition of Emily Dickinson’s poems, <a href="https://www.gutenberg.org/files/12242/12242-h/12242-h.htm" class="uri">https://www.gutenberg.org/files/12242/12242-h/12242-h.htm</a>. * Each poem is stored as its own text file (like <code>gutenberg1.txt001</code>). I call the digit after “gutenberg” the “file group” (1, 2, or 3).</p>
+<section id="about-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="about-the-data">About the data</h2>
+<p>The poems come from the R package <code>DickinsonPoems</code>, which stores each poem as its own text file. The package is built from the Project Gutenberg edition of her poems, an early edition edited by two of her friends, Mabel Loomis Todd and T. W. Higginson. Project Gutenberg notes that the editors changed some of her punctuation to fit the conventions of the time, and that her dashes often became commas and semicolons. This matters for my second question, and I come back to it in the conclusion.</p>
+<p>The files have names like <code>gutenberg1.txt001</code>. I call the digit right after “gutenberg” the <strong>file group</strong> (1, 2, or 3). A file group is simply a batch of poem files that share the same digit in their names. I did not investigate why the package splits the files this way, so I treat the groups only as three batches of poems. The table below shows that the groups are very different sizes.</p>
 </section>
 <section id="reading-in-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="reading-in-the-data">Reading in the data</h2>
-<p>The regular expression <code>(?&lt;=gutenberg)\\d</code> uses a <strong>lookbehind</strong> to grab the digit that comes right after “gutenberg” in the file name.</p>
+<p>The regular expression <code>(?&lt;=gutenberg)\\d</code> uses a <strong>lookbehind</strong> to grab the digit that comes right after “gutenberg” in the file name. Each poem’s lines are joined into one block of text, and <code>str_count()</code> counts the dashes in it.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -260,43 +268,88 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>poems <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">file =</span> <span class="fu">list_poems</span>()) <span class="sc">|&gt;</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">text =</span> <span class="fu">map_chr</span>(file, \(f) <span class="fu">str_flatten</span>(<span class="fu">get_poem</span>(f), <span class="at">collapse =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)),</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">group =</span> <span class="fu">str_c</span>(<span class="st">"File group "</span>, <span class="fu">str_extract</span>(file, <span class="st">"(?&lt;=gutenberg)</span><span class="sc">\\</span><span class="st">d"</span>)),</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_dashes =</span> <span class="fu">str_count</span>(text, <span class="st">"--"</span>)</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(poems)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Join the lines of each poem into one string</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">text =</span> <span class="fu">map_chr</span>(file, \(f) <span class="fu">str_flatten</span>(<span class="fu">get_poem</span>(f), <span class="at">collapse =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)),</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Pull out the digit after "gutenberg" in the file name</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">group =</span> <span class="fu">str_c</span>(<span class="st">"File group "</span>, <span class="fu">str_extract</span>(file, <span class="st">"(?&lt;=gutenberg)</span><span class="sc">\\</span><span class="st">d"</span>)),</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Count how many dashes (--) each poem has</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_dashes =</span> <span class="fu">str_count</span>(text, <span class="st">"--"</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Number of poems in each file group</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>poems <span class="sc">|&gt;</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(group) <span class="sc">|&gt;</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"File group"</span>, <span class="st">"Number of poems"</span>),</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Number of poems in each file group"</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Number of poems in each file group</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">File group</th>
+<th style="text-align: right;">Number of poems</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">File group 1</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">File group 2</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">File group 3</td>
+<td style="text-align: right;">395</td>
+</tr>
+</tbody>
+</table>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A first look at the data (the full text column is left out because it is long)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>poems <span class="sc">|&gt;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(file, group, n_dashes) <span class="sc">|&gt;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 4
-  file              text                                          group n_dashes
-  &lt;chr&gt;             &lt;chr&gt;                                         &lt;chr&gt;    &lt;int&gt;
-1 gutenberg1.txt001 "I. \n \nSUCCESS. \n \n[Published in \"A Mas… File…        0
-2 gutenberg1.txt002 "II. \n \nOur share of night to bear, \nOur … File…        1
-3 gutenberg1.txt003 "III. \n \nROUGE ET NOIR. \n \nSoul, wilt th… File…        0
-4 gutenberg1.txt004 "IV. \n \nROUGE GAGNE. \n \n'T is so much jo… File…        1
-5 gutenberg1.txt005 "V. \n \nGlee! The great storm is over! \nFo… File…        1
-6 gutenberg1.txt006 "VI. \n \nIf I can stop one heart from break… File…        0</code></pre>
+<pre><code># A tibble: 6 × 3
+  file              group        n_dashes
+  &lt;chr&gt;             &lt;chr&gt;           &lt;int&gt;
+1 gutenberg1.txt001 File group 1        0
+2 gutenberg1.txt002 File group 1        1
+3 gutenberg1.txt003 File group 1        0
+4 gutenberg1.txt004 File group 1        1
+5 gutenberg1.txt005 File group 1        1
+6 gutenberg1.txt006 File group 1        0</code></pre>
 </div>
 </div>
+<p>There are 438 poems in total. Most of them (395) are in file group 3, while groups 1 and 2 have only 25 and 18 poems.</p>
 </section>
 <section id="question-1-which-themes-show-up-most" class="level2">
 <h2 class="anchored" data-anchor-id="question-1-which-themes-show-up-most">Question 1: Which themes show up most?</h2>
-<p>For each theme I wrote a regular expression of related words. <code>(?i)</code> makes it ignore capital letters, and <code>\\b</code> marks a word boundary so that “die” can’t inside a longer word. <code>str_detect()</code> checks whether each poem contains a match, and the average of those TRUE/FALSE values is the share of poems with that theme.</p>
+<p>For each theme I wrote a regular expression of related words. <code>(?i)</code> makes it ignore capital letters, and <code>\\b</code> marks a word boundary, so that, for example, “die” is not matched inside a longer word like “soldier”. <code>str_detect()</code> checks whether each poem contains a match, and the average of those TRUE/FALSE values is the share of poems with that theme.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>themes <span class="ot">&lt;-</span> poems <span class="sc">|&gt;</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">Death =</span> <span class="fu">mean</span>(<span class="fu">str_detect</span>(text, <span class="st">"(?i)</span><span class="sc">\\</span><span class="st">b(death|die|dies|died|dying|dead|grave)</span><span class="sc">\\</span><span class="st">b"</span>)),</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">Love =</span> <span class="fu">mean</span>(<span class="fu">str_detect</span>(text, <span class="st">"(?i)</span><span class="sc">\\</span><span class="st">b(love|loved|loves|lover)</span><span class="sc">\\</span><span class="st">b"</span>)),</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">Nature =</span> <span class="fu">mean</span>(<span class="fu">str_detect</span>(text, <span class="st">"(?i)</span><span class="sc">\\</span><span class="st">b(bee|bees|bird|birds|flower|flowers|sun|snow|wind)</span><span class="sc">\\</span><span class="st">b"</span>)),</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">God =</span> <span class="fu">mean</span>(<span class="fu">str_detect</span>(text, <span class="st">"(?i)</span><span class="sc">\\</span><span class="st">b(god|heaven|angel|angels|eternity)</span><span class="sc">\\</span><span class="st">b"</span>))</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">everything</span>(), <span class="at">names_to =</span> <span class="st">"theme"</span>, <span class="at">values_to =</span> <span class="st">"share"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">theme =</span> <span class="fu">fct_reorder</span>(theme, share))</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>themes</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>themes <span class="ot">&lt;-</span> poems <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Each share is the proportion of poems with at least one matching word</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">Death =</span> <span class="fu">mean</span>(<span class="fu">str_detect</span>(text, <span class="st">"(?i)</span><span class="sc">\\</span><span class="st">b(death|die|dies|died|dying|dead|grave)</span><span class="sc">\\</span><span class="st">b"</span>)),</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">Love =</span> <span class="fu">mean</span>(<span class="fu">str_detect</span>(text, <span class="st">"(?i)</span><span class="sc">\\</span><span class="st">b(love|loved|loves|lover)</span><span class="sc">\\</span><span class="st">b"</span>)),</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">Nature =</span> <span class="fu">mean</span>(<span class="fu">str_detect</span>(text, <span class="st">"(?i)</span><span class="sc">\\</span><span class="st">b(bee|bees|bird|birds|flower|flowers|sun|snow|wind)</span><span class="sc">\\</span><span class="st">b"</span>)),</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">God =</span> <span class="fu">mean</span>(<span class="fu">str_detect</span>(text, <span class="st">"(?i)</span><span class="sc">\\</span><span class="st">b(god|heaven|angel|angels|eternity)</span><span class="sc">\\</span><span class="st">b"</span>))</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Reshape from one row of four columns to four rows</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">everything</span>(), <span class="at">names_to =</span> <span class="st">"theme"</span>, <span class="at">values_to =</span> <span class="st">"share"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Order the themes by share so the bars are sorted in the plot</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">theme =</span> <span class="fu">fct_reorder</span>(theme, share))</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>themes</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 2
@@ -307,19 +360,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 3 Nature 0.308 
 4 God    0.194 </code></pre>
 </div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Values used in the text below the plot</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>top_theme     <span class="ot">&lt;-</span> themes <span class="sc">|&gt;</span> <span class="fu">slice_max</span>(share, <span class="at">n =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> <span class="fu">pull</span>(theme) <span class="sc">|&gt;</span> <span class="fu">as.character</span>()</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>top_theme_pct <span class="ot">&lt;-</span> themes <span class="sc">|&gt;</span> <span class="fu">slice_max</span>(share, <span class="at">n =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">pct =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> share)) <span class="sc">|&gt;</span> <span class="fu">pull</span>(pct)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>low_theme     <span class="ot">&lt;-</span> themes <span class="sc">|&gt;</span> <span class="fu">slice_min</span>(share, <span class="at">n =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> <span class="fu">pull</span>(theme) <span class="sc">|&gt;</span> <span class="fu">as.character</span>()</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>low_theme_pct <span class="ot">&lt;-</span> themes <span class="sc">|&gt;</span> <span class="fu">slice_min</span>(share, <span class="at">n =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">pct =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> share)) <span class="sc">|&gt;</span> <span class="fu">pull</span>(pct)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(themes, <span class="fu">aes</span>(<span class="at">x =</span> share, <span class="at">y =</span> theme)) <span class="sc">+</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Share of Poems Mentioning Each Theme"</span>,</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Based on keyword matches"</span>,</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Percent of poems with at least one matching word"</span>,</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Theme"</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(themes, <span class="fu">aes</span>(<span class="at">x =</span> share, <span class="at">y =</span> theme)) <span class="sc">+</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Share of Poems Mentioning Each Theme"</span>,</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Based on keyword matches"</span>,</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Percent of poems with at least one matching word"</span>,</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Theme"</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div id="fig-themes" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Horizontal bar chart of four themes ordered from most to least common. Nature is the longest bar at about 31 percent of poems, followed by Death at about 22 percent, God at about 19 percent, and Love at about 7 percent.">
@@ -336,17 +397,19 @@ Figure&nbsp;1: Percent of Emily Dickinson’s poems that mention each theme, bas
 </div>
 <p><strong>What the plot shows.</strong> Each bar is the percent of poems that contain at least one word from that theme, with the most common theme at the top. The most common theme is <strong>Nature</strong>, which appears in 31% of the poems. The least common is <strong>Love</strong>, at 7%. This is a rough measure, because a poem can use the word “grave” without being mainly about death.</p>
 </section>
-<section id="question-2-does-the-dashes-differ-across-file-groups" class="level2">
-<h2 class="anchored" data-anchor-id="question-2-does-the-dashes-differ-across-file-groups">Question 2: Does the dashes differ across file groups?</h2>
+<section id="question-2-do-dashes-differ-across-file-groups" class="level2">
+<h2 class="anchored" data-anchor-id="question-2-do-dashes-differ-across-file-groups">Question 2: Do dashes differ across file groups?</h2>
+<p>Now I compare the average number of dashes per poem in each file group.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>dash_by_group <span class="ot">&lt;-</span> poems <span class="sc">|&gt;</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(group) <span class="sc">|&gt;</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">avg_dashes =</span> <span class="fu">mean</span>(n_dashes)) <span class="sc">|&gt;</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">group =</span> <span class="fu">fct_reorder</span>(group, avg_dashes))</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>dash_by_group</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>dash_by_group <span class="ot">&lt;-</span> poems <span class="sc">|&gt;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(group) <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">avg_dashes =</span> <span class="fu">mean</span>(n_dashes)) <span class="sc">|&gt;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Order the groups by their average so the bars are sorted</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">group =</span> <span class="fu">fct_reorder</span>(group, avg_dashes))</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>dash_by_group</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 2
@@ -356,18 +419,26 @@ Figure&nbsp;1: Percent of Emily Dickinson’s poems that mention each theme, bas
 2 File group 2      0.722
 3 File group 3      0.828</code></pre>
 </div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Values used in the text below the plot</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>most_dash_group  <span class="ot">&lt;-</span> dash_by_group <span class="sc">|&gt;</span> <span class="fu">slice_max</span>(avg_dashes, <span class="at">n =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> <span class="fu">pull</span>(group) <span class="sc">|&gt;</span> <span class="fu">as.character</span>()</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>most_dash_avg    <span class="ot">&lt;-</span> dash_by_group <span class="sc">|&gt;</span> <span class="fu">slice_max</span>(avg_dashes, <span class="at">n =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> <span class="fu">pull</span>(avg_dashes) <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="dv">1</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>least_dash_group <span class="ot">&lt;-</span> dash_by_group <span class="sc">|&gt;</span> <span class="fu">slice_min</span>(avg_dashes, <span class="at">n =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> <span class="fu">pull</span>(group) <span class="sc">|&gt;</span> <span class="fu">as.character</span>()</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>least_dash_avg   <span class="ot">&lt;-</span> dash_by_group <span class="sc">|&gt;</span> <span class="fu">slice_min</span>(avg_dashes, <span class="at">n =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> <span class="fu">pull</span>(avg_dashes) <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(dash_by_group, <span class="fu">aes</span>(<span class="at">x =</span> group, <span class="at">y =</span> avg_dashes)) <span class="sc">+</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"darkorange"</span>) <span class="sc">+</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Average Number of Dashes per Poem"</span>,</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Compared across the three file groups"</span>,</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"File group"</span>,</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Average dashes per poem"</span></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(dash_by_group, <span class="fu">aes</span>(<span class="at">x =</span> group, <span class="at">y =</span> avg_dashes)) <span class="sc">+</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"darkorange"</span>) <span class="sc">+</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Average Number of Dashes per Poem"</span>,</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Compared across the three file groups"</span>,</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"File group"</span>,</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Average dashes per poem"</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div id="fig-dashes" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Bar chart of the average number of dashes per poem for three file groups. File group 1 has the shortest bar at about 0.5 dashes per poem, file group 2 is in the middle at about 0.7, and file group 3 has the tallest bar at about 0.8.">
@@ -382,11 +453,16 @@ Figure&nbsp;2: Average number of dashes per poem in each of the three file group
 </div>
 </div>
 </div>
-<p><strong>What the plot shows.</strong> Each bar is the average number of dashes (<code>--</code>) per poem in one file group, ordered from lowest to highest. The group with the most dashes is <strong>File group 3</strong>, at about 0.8 per poem. The group with the fewest is <strong>File group 1</strong>, at about 0.5. If the bars are close, the dash is a steady habit across her poems, and if they differ a lot, the groups are quite different in style.</p>
+<p><strong>What the plot shows.</strong> Each bar is the average number of dashes (<code>--</code>) per poem in one file group, ordered from lowest to highest. The group with the most dashes is <strong>File group 3</strong>, at about 0.8 per poem. The group with the fewest is <strong>File group 1</strong>, at about 0.5. The three bars are fairly close, and every group averages less than one dash per poem, so the dash looks like a steady habit and not something that differs strongly across the groups. Groups 1 and 2 contain very few poems, so their averages could change a lot with a few more poems.</p>
 </section>
 <section id="conclusion" class="level2">
 <h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
-<p>Her poems return to a few big themes, and the dash is a regular part of her style. A limitation is that my keyword lists were chosen by hand, so they miss words I didn’t think of. The text for each poem also includes its title and number, which might add extra matches.</p>
+<p>Her poems return to a few big themes, with nature, death, and God appearing much more often than love in my keyword counts. Dashes show up in about half of the poems and at similar rates across the file groups. There are several limitations. My keyword lists were chosen by hand, so they miss words I didn’t think of. The text for each poem also includes its title and number, which might add extra matches. Finally, this is an early edition in which the editors changed some of Dickinson’s punctuation, so the dash counts describe the edited poems and may understate how much she used dashes herself.</p>
+</section>
+<section id="sources" class="level2">
+<h2 class="anchored" data-anchor-id="sources">Sources</h2>
+<p>Where I got the data: Horton, N. J. <em>DickinsonPoems</em>: Ingest Emily Dickinson poems (using Project Gutenberg version). R package, version 0.2.0. <a href="https://github.com/Amherst-Statistics/DickinsonPoems" class="uri">https://github.com/Amherst-Statistics/DickinsonPoems</a>. Installed with <code>devtools::install_github("Amherst-Statistics/DickinsonPoems")</code>.</p>
+<p>Original source: Dickinson, E. (2004). <em>Poems by Emily Dickinson, Three Series, Complete</em> (M. L. Todd &amp; T. W. Higginson, Eds.; Project Gutenberg eBook #12242). Project Gutenberg. <a href="https://www.gutenberg.org/ebooks/12242" class="uri">https://www.gutenberg.org/ebooks/12242</a>. The original editions were published between 1890 and 1896.</p>
 
 
 </section>
