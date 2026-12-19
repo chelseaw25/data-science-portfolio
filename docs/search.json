@@ -586,5 +586,12 @@
     "title": "Palmer Penguins",
     "section": "What the plot shows",
     "text": "What the plot shows\nFigure 1 shows a strong positive relationship: penguins with longer flippers are also heavier. The overall correlation is about 0.87, where 1 would mean a perfect straight-line match. The species also form clear groups. Gentoo penguins sit in the upper right, with the longest flippers and the highest body mass, while Adelie and Chinstrap penguins overlap in the lower left.\nThis plot shows an association, not a cause. Longer flippers do not make a penguin heavier. Both are probably the result of a penguin simply being a bigger animal. Part of the strong overall pattern also comes from the difference between Gentoo penguins and the other two species, so the relationship inside each species is weaker than the overall one."
+  },
+  {
+    "objectID": "index.html#my-work",
+    "href": "index.html#my-work",
+    "title": "Chelsea",
+    "section": "My Work",
+    "text": "My Work\n\nPalm Tree Traits: how the maximum number of leaves differs across groups of palm species.\nPenguin Body Measurements: how flipper length and body mass are related in Antarctic penguins.\nEmily Dickinson’s Poems: a text analysis of the themes and dashes in her poems.\nShuffled Playlist Simulation: a simulation of how often a shuffled playlist plays the same artist twice in a row.\nPolice Stop Search Rates (SQL): search rates in police stops by race in three California cities.\nData Ethics: COMPAS: an essay on the ethics of a criminal risk score used in courts.\nPresentation: Penguins: a short slide presentation on the penguin analysis."
   }
 ]
