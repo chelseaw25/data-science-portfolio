@@ -31,7 +31,7 @@ Full citations are at the bottom of each page.
 ## Running the code
  
 1. Install R, RStudio, and Quarto.
-2. Install the R packages used on the site, including `tidyverse`, `DBI`, `RMariaDB`, and `DickinsonPoems` (installed with `devtools::install_github("Amherst-Statistics/DickinsonPoems")`).
+2. Install the R packages used on the site, including `tidyverse`, `DBI`, `RMariaDB`, `DickinsonPoems`, and `Plotly` (installed with `devtools::install_github("Amherst-Statistics/DickinsonPoems")`).
 3. Run `quarto render` to build the website into the `docs/` folder.
  
 The SQL page connects to a database. The host, user name, and password are stored in a local `.Renviron` file that is not included in this repository, so that page will not re-run without access to the database.

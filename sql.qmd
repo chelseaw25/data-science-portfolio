@@ -17,6 +17,18 @@ execute:
 
 For project 5 I used SQL to explore the Stanford Open Policing Project database (Pierson et al. 2020). I'm interested in whether the rate at which police **search** a person during a stop differs by the person's race, and whether those differences change over time. To answer this, I combine the stop tables for three California police departments (Oakland, San Diego, and San Francisco) using `UNION ALL`, then use SQL to compute yearly and overall search rates by race. I present the results in two plots and one table. 
 
+## About the data
+
+The Stanford Open Policing Project collects records of traffic and pedestrian stops from police departments around the country. The researchers gathered the data to study racial disparities in policing (Pierson et al. 2020). Each department's stops are stored in a separate table, with one row per stop.
+
+I accessed the data from a MariaDB database named `traffic` that holds a copy of the project's stop tables. The original source is the Stanford Open Policing Project (<https://openpolicing.stanford.edu>). Full citations are at the bottom of the page.
+
+I use three columns that all the tables share:
+
+- `date`: the date of the stop.
+- `subject_race`: the race of the person stopped (for example, black, white, hispanic).
+- `search_conducted`: whether police searched the person or vehicle (1 for yes, 0 for no).
+
 ## Connect to the database
 
 The host, user, and password are stored in my local `.Renviron` file, so they are never posted to GitHub.

@@ -14,7 +14,41 @@ execute:
 
 ## About the data
 
-This dataset comes from the [TidyTuesday project](https://github.com/rfordatascience/tidytuesday/blob/main/data/2020/2020-07-28/readme.md) (week of July 28, 2020). It includes body measurements for three species of penguins Adelie, Chinstrap, and Gentoo that live on islands in the Palmer Archipelago, Antarctica. The plot below looks at the relationship between flipper length and body mass.
+Penguins are a nice example of how body size varies between species. I wanted to see how two basic size measurements are related: **flipper length** and **body mass**. I also wanted to know whether the relationship looks the same for each species.
+
+The data come from the [TidyTuesday project](https://github.com/rfordatascience/tidytuesday/blob/main/data/2020/2020-07-28/readme.md) (week of July 28, 2020). They were collected by Dr. Kristen Gorman and the Palmer Station Long Term Ecological Research program, who studied how body size differs between male and female penguins and across environments. Each row is one penguin from one of three species (Adelie, Chinstrap, or Gentoo) living on islands in the Palmer Archipelago, Antarctica.
+
+I use three variables:
+
+- `species`: which of the three species the penguin belongs to.
+- `flipper_length_mm`: flipper length in millimeters.
+- `body_mass_g`: body mass in grams.
+
+The table below is a first look at the data. It gives the number of penguins, the islands where each species was measured, and the average flipper length and body mass for each species.
+
+```{r}
+#| label: tbl-species-summary
+library(tidyverse)
+
+# Read in the penguin data from the TidyTuesday GitHub repository
+penguins <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2020/2020-07-28/penguins.csv')
+
+penguins |>
+  group_by(species) |>
+  summarize(
+    n_penguins = n(),
+    islands = str_flatten(sort(unique(island)), ", "),
+    avg_flipper = round(mean(flipper_length_mm, na.rm = TRUE), 1),
+    avg_mass = round(mean(body_mass_g, na.rm = TRUE), 0)
+  ) |>
+  knitr::kable(
+    col.names = c("Species", "Number of penguins", "Islands",
+                  "Average flipper length (mm)", "Average body mass (g)"),
+    caption = "Number of penguins, islands, and average size by species"
+  )
+```
+
+The table shows that Gentoo penguins are the largest species, with longer flippers and much higher body mass on average than Adelie and Chinstrap penguins. Adelie and Chinstrap penguins are similar in size.
 
 ## Plot
 The plot below shows every penguin as a point. Penguins that are missing either measurement are dropped.
@@ -38,6 +72,31 @@ penguins |>
     color = "Species"
   ) +
   theme_minimal()
+```
+
+## Interactive version
+This plot shows the same data, but you can hover over any point to see the flipper length, body mass, species, and island. 
+```{r}
+#| label: penguins-interactive
+library(plotly)
+
+# Build the plot as usual, adding island as extra hover text
+p <- penguins |>
+  drop_na(flipper_length_mm, body_mass_g) |>
+  ggplot(aes(x = flipper_length_mm, y = body_mass_g, color = species,
+             text = paste("Island:", island))) +
+  geom_point(alpha = 0.7) +
+  labs(
+    title = "Flipper Length vs. Body Mass in Palmer Penguins",
+    x = "Flipper length (mm)",
+    y = "Body mass (g)",
+    color = "Species"
+  ) +
+  theme_minimal()
+
+# Convert the ggplot into an interactive plot
+# tooltip chooses which values appear when you hover
+ggplotly(p, tooltip = c("x", "y", "colour", "text"))
 ```
 
 ## What the plot shows
