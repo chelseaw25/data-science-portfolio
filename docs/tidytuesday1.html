@@ -8,9 +8,9 @@
 
 <meta name="author" content="Chelsea Williams">
 <meta name="dcterms.date" content="2026-09-28">
-<meta name="description" content="Analysis of palm trees data">
+<meta name="description" content="How the maximum number of leaves differs across groups of palm species">
 
-<title>Palm Trees – Chelsea Williams</title>
+<title>Palm Trees: Leaf Number by Tribe – Chelsea Williams</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -208,12 +208,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Palm Trees</h1>
+<h1 class="title">Palm Trees: Leaf Number by Tribe</h1>
 </div>
 
 <div>
   <div class="description">
-    <p>Analysis of palm trees data</p>
+    <p>How the maximum number of leaves differs across groups of palm species</p>
   </div>
 </div>
 
@@ -244,7 +244,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="about-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="about-the-data">About the data</h2>
-<p>This dataset comes from the <a href="https://github.com/rfordatascience/tidytuesday/blob/main/data/2025/2025-03-18/readme.md">TidyTuesday project</a> (week of March 18, 2025). It contains information on palm tree traits from around the world, like leaf number and stem height. The plot shows how number of leaves varies across palm tribes.</p>
+<p>This dataset comes from the <a href="https://github.com/rfordatascience/tidytuesday/blob/main/data/2025/2025-03-18/readme.md">TidyTuesday project</a> (week of March 18, 2025). It describes traits of palm species from around the world, such as leaf number, stem height, and fruit size. Each row is one palm <strong>species</strong>.</p>
+<p>I use two columns:</p>
+<ul>
+<li><code>palm_tribe</code>: the tribe a species belongs to. A tribe is a group of closely related palm species.</li>
+<li><code>max_leaf_number</code>: the maximum number of leaves recorded for a species.</li>
+</ul>
+<p>My question is: <strong>do some palm tribes tend to have more leaves than others?</strong> To answer it, I take the <code>max_leaf_number</code> of every species in a tribe and average them. So an “average maximum number of leaves” of 40 means that, on average, species in that tribe have a recorded maximum of about 40 leaves.</p>
 </section>
 <section id="plot" class="level2">
 <h2 class="anchored" data-anchor-id="plot">Plot</h2>
@@ -253,20 +259,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>palmtrees <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">'https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-03-18/palmtrees.csv'</span>)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>palmtrees <span class="sc">|&gt;</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(palm_tribe) <span class="sc">|&gt;</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">avg_leaves =</span> <span class="fu">mean</span>(max_leaf_number, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>() <span class="sc">|&gt;</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> avg_leaves, <span class="at">y =</span> <span class="fu">fct_reorder</span>(palm_tribe, avg_leaves))) <span class="sc">+</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"darkgreen"</span>) <span class="sc">+</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Average Maximum Leaf Number by Palm Tribe"</span>,</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Average maximum number of leaves"</span>,</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Palm tribe"</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Read in the palm tree data from the TidyTuesday GitHub repository</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>palmtrees <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">'https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-03-18/palmtrees.csv'</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>palmtrees <span class="sc">|&gt;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Make one group per tribe</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(palm_tribe) <span class="sc">|&gt;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Average the maximum leaf number across species in each tribe</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="co"># (na.rm = TRUE ignores species with no leaf data)</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">avg_leaves =</span> <span class="fu">mean</span>(max_leaf_number, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Remove any tribe with no leaf data at all (its average would be NaN)</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>() <span class="sc">|&gt;</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="co"># fct_reorder() turns palm_tribe into a factor and orders it by avg_leaves,</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="co"># so the bars are sorted instead of listed alphabetically</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> avg_leaves, <span class="at">y =</span> <span class="fu">fct_reorder</span>(palm_tribe, avg_leaves))) <span class="sc">+</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"darkgreen"</span>) <span class="sc">+</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Average Maximum Leaf Number by Palm Tribe"</span>,</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Average maximum number of leaves"</span>,</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Palm tribe"</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div id="fig-palm-leaves" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Horizontal bar chart with 28 palm tribes listed on the y-axis and the average maximum number of leaves on the x-axis. Bars are sorted from shortest at the bottom to longest at the top. Phoeniceae has the longest bar at about 44 leaves, followed by Corypheae at about 40 and Borasseae at about 33. Irarteeae has the shortest bar at about 6 leaves, followed by Chamaedoreeae at about 7.">
@@ -290,7 +303,7 @@ Figure&nbsp;1: Average maximum number of leaves for each palm tribe. Palm tribes
 <section id="data-source" class="level2">
 <h2 class="anchored" data-anchor-id="data-source">Data source</h2>
 <p>TidyTuesday: <a href="https://github.com/rfordatascience/tidytuesday/blob/main/data/2025/2025-03-18/readme.md">Palm Trees, March 18, 2025</a></p>
-<p>Original source: Kissling, W. D., Balslev, H., Baker, W. J., Dransfield, J., Göldel, B., Lim, J. Y., Onstein, R. E., &amp; Svenning, J.-C. (2019). PalmTraits 1.0, a species-level functional trait database of palms worldwide. <em>Scientific Data</em>, 6, 178. Accessed via the <a href="https://github.com/EmilHvitfeldt/palmtrees">palmtrees R package</a>.</p>
+<p>Original source: Kissling, W. D., Balslev, H., Baker, W. J., Dransfield, J., Göldel, B., Lim, J. Y., Onstein, R. E., &amp; Svenning, J.-C. (2019). PalmTraits 1.0, a species-level functional trait database of palms worldwide. <em>Scientific Data</em>, 6, 178. Accessed through the <a href="https://github.com/EmilHvitfeldt/palmtrees">palmtrees R package</a> by Emil Hvitfeldt.</p>
 
 
 </section>

@@ -30,30 +30,30 @@
   {
     "objectID": "tidytuesday1.html",
     "href": "tidytuesday1.html",
-    "title": "Palm Trees",
+    "title": "Palm Trees: Leaf Number by Tribe",
     "section": "",
-    "text": "This dataset comes from the TidyTuesday project (week of March 18, 2025). It contains information on palm tree traits from around the world, like leaf number and stem height. The plot shows how number of leaves varies across palm tribes."
+    "text": "This dataset comes from the TidyTuesday project (week of March 18, 2025). It describes traits of palm species from around the world, such as leaf number, stem height, and fruit size. Each row is one palm species.\nI use two columns:\n\npalm_tribe: the tribe a species belongs to. A tribe is a group of closely related palm species.\nmax_leaf_number: the maximum number of leaves recorded for a species.\n\nMy question is: do some palm tribes tend to have more leaves than others? To answer it, I take the max_leaf_number of every species in a tribe and average them. So an “average maximum number of leaves” of 40 means that, on average, species in that tribe have a recorded maximum of about 40 leaves."
   },
   {
     "objectID": "tidytuesday1.html#about-the-data",
     "href": "tidytuesday1.html#about-the-data",
-    "title": "Palm Trees",
+    "title": "Palm Trees: Leaf Number by Tribe",
     "section": "",
-    "text": "This dataset comes from the TidyTuesday project (week of March 18, 2025). It contains information on palm tree traits from around the world, like leaf number and stem height. The plot shows how number of leaves varies across palm tribes."
+    "text": "This dataset comes from the TidyTuesday project (week of March 18, 2025). It describes traits of palm species from around the world, such as leaf number, stem height, and fruit size. Each row is one palm species.\nI use two columns:\n\npalm_tribe: the tribe a species belongs to. A tribe is a group of closely related palm species.\nmax_leaf_number: the maximum number of leaves recorded for a species.\n\nMy question is: do some palm tribes tend to have more leaves than others? To answer it, I take the max_leaf_number of every species in a tribe and average them. So an “average maximum number of leaves” of 40 means that, on average, species in that tribe have a recorded maximum of about 40 leaves."
   },
   {
     "objectID": "tidytuesday1.html#plot",
     "href": "tidytuesday1.html#plot",
-    "title": "Palm Trees",
+    "title": "Palm Trees: Leaf Number by Tribe",
     "section": "Plot",
-    "text": "Plot\n\n\nCode\nlibrary(tidyverse)\n\npalmtrees &lt;- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-03-18/palmtrees.csv')\n\npalmtrees |&gt;\n  group_by(palm_tribe) |&gt;\n  summarize(avg_leaves = mean(max_leaf_number, na.rm = TRUE)) |&gt;\n  drop_na() |&gt;\n  ggplot(aes(x = avg_leaves, y = fct_reorder(palm_tribe, avg_leaves))) +\n  geom_col(fill = \"darkgreen\") +\n  labs(\n    title = \"Average Maximum Leaf Number by Palm Tribe\",\n    x = \"Average maximum number of leaves\",\n    y = \"Palm tribe\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\n\nFigure 1: Average maximum number of leaves for each palm tribe. Palm tribes with data on leaf number are shown, ordered from fewest to most leaves."
+    "text": "Plot\n\n\nCode\nlibrary(tidyverse)\n\n# Read in the palm tree data from the TidyTuesday GitHub repository\npalmtrees &lt;- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-03-18/palmtrees.csv')\n\npalmtrees |&gt;\n  # Make one group per tribe\n  group_by(palm_tribe) |&gt;\n  # Average the maximum leaf number across species in each tribe\n  # (na.rm = TRUE ignores species with no leaf data)\n  summarize(avg_leaves = mean(max_leaf_number, na.rm = TRUE)) |&gt;\n  # Remove any tribe with no leaf data at all (its average would be NaN)\n  drop_na() |&gt;\n  # fct_reorder() turns palm_tribe into a factor and orders it by avg_leaves,\n  # so the bars are sorted instead of listed alphabetically\n  ggplot(aes(x = avg_leaves, y = fct_reorder(palm_tribe, avg_leaves))) +\n  geom_col(fill = \"darkgreen\") +\n  labs(\n    title = \"Average Maximum Leaf Number by Palm Tribe\",\n    x = \"Average maximum number of leaves\",\n    y = \"Palm tribe\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\n\nFigure 1: Average maximum number of leaves for each palm tribe. Palm tribes with data on leaf number are shown, ordered from fewest to most leaves."
   },
   {
     "objectID": "tidytuesday1.html#data-source",
     "href": "tidytuesday1.html#data-source",
-    "title": "Palm Trees",
+    "title": "Palm Trees: Leaf Number by Tribe",
     "section": "Data source",
-    "text": "Data source\nTidyTuesday: Palm Trees, March 18, 2025\nOriginal source: Kissling, W. D., Balslev, H., Baker, W. J., Dransfield, J., Göldel, B., Lim, J. Y., Onstein, R. E., & Svenning, J.-C. (2019). PalmTraits 1.0, a species-level functional trait database of palms worldwide. Scientific Data, 6, 178. Accessed via the palmtrees R package."
+    "text": "Data source\nTidyTuesday: Palm Trees, March 18, 2025\nOriginal source: Kissling, W. D., Balslev, H., Baker, W. J., Dransfield, J., Göldel, B., Lim, J. Y., Onstein, R. E., & Svenning, J.-C. (2019). PalmTraits 1.0, a species-level functional trait database of palms worldwide. Scientific Data, 6, 178. Accessed through the palmtrees R package by Emil Hvitfeldt."
   },
   {
     "objectID": "tidytuesday2.html",
@@ -254,49 +254,49 @@
   {
     "objectID": "estimate.html",
     "href": "estimate.html",
-    "title": "Project 3: Does a Shuffled Playlist Repeat Artists",
+    "title": "Does a Shuffled Playlist Repeat Artists?",
     "section": "",
     "text": "In this project I estimate the probability that a shuffled playlist plays two songs by the same artist back to back. This is hard to calculate by hand because artists have very different numbers of songs, and those numbers differ across genres. I use real Spotify data to build a pool of songs for each genre. Then I simulate many random playlists of different lengths and record how often an artist repeats in a row. I compare the six genres to see where repeats are most likely."
   },
   {
     "objectID": "estimate.html#plan",
     "href": "estimate.html#plan",
-    "title": "Project 3: Does a Shuffled Playlist Repeat Artists",
+    "title": "Does a Shuffled Playlist Repeat Artists?",
     "section": "",
     "text": "In this project I estimate the probability that a shuffled playlist plays two songs by the same artist back to back. This is hard to calculate by hand because artists have very different numbers of songs, and those numbers differ across genres. I use real Spotify data to build a pool of songs for each genre. Then I simulate many random playlists of different lengths and record how often an artist repeats in a row. I compare the six genres to see where repeats are most likely."
   },
   {
     "objectID": "estimate.html#data-source",
     "href": "estimate.html#data-source",
-    "title": "Project 3: Does a Shuffled Playlist Repeat Artists",
+    "title": "Does a Shuffled Playlist Repeat Artists?",
     "section": "Data Source",
     "text": "Data Source\nThe data are spotify_songs.csv from TidyTuesday, week of 2020-01-21: https://github.com/rfordatascience/tidytuesday/tree/master/data/2020/2020-01-21. The original source is Spotify. The song information was pulled from Spotify’s Web API using the spotifyr R package, and each song is labeled with the genre of the Spotify playlist it appeared in."
   },
   {
     "objectID": "estimate.html#setup-and-data",
     "href": "estimate.html#setup-and-data",
-    "title": "Project 3: Does a Shuffled Playlist Repeat Artists",
+    "title": "Does a Shuffled Playlist Repeat Artists?",
     "section": "Setup and Data",
     "text": "Setup and Data\n\n\nCode\nlibrary(tidyverse)\nset.seed(2026)\n\nsongs_raw &lt;- read_csv(\"spotify_songs.csv\")\n\nglimpse(songs_raw)\n\n\nRows: 32,833\nColumns: 23\n$ track_id                 &lt;chr&gt; \"6f807x0ima9a1j3VPbc7VN\", \"0r7CVbZTWZgbTCYdfa…\n$ track_name               &lt;chr&gt; \"I Don't Care (with Justin Bieber) - Loud Lux…\n$ track_artist             &lt;chr&gt; \"Ed Sheeran\", \"Maroon 5\", \"Zara Larsson\", \"Th…\n$ track_popularity         &lt;dbl&gt; 66, 67, 70, 60, 69, 67, 62, 69, 68, 67, 58, 6…\n$ track_album_id           &lt;chr&gt; \"2oCs0DGTsRO98Gh5ZSl2Cx\", \"63rPSO264uRjW1X5E6…\n$ track_album_name         &lt;chr&gt; \"I Don't Care (with Justin Bieber) [Loud Luxu…\n$ track_album_release_date &lt;chr&gt; \"2019-06-14\", \"2019-12-13\", \"2019-07-05\", \"20…\n$ playlist_name            &lt;chr&gt; \"Pop Remix\", \"Pop Remix\", \"Pop Remix\", \"Pop R…\n$ playlist_id              &lt;chr&gt; \"37i9dQZF1DXcZDD7cfEKhW\", \"37i9dQZF1DXcZDD7cf…\n$ playlist_genre           &lt;chr&gt; \"pop\", \"pop\", \"pop\", \"pop\", \"pop\", \"pop\", \"po…\n$ playlist_subgenre        &lt;chr&gt; \"dance pop\", \"dance pop\", \"dance pop\", \"dance…\n$ danceability             &lt;dbl&gt; 0.748, 0.726, 0.675, 0.718, 0.650, 0.675, 0.4…\n$ energy                   &lt;dbl&gt; 0.916, 0.815, 0.931, 0.930, 0.833, 0.919, 0.8…\n$ key                      &lt;dbl&gt; 6, 11, 1, 7, 1, 8, 5, 4, 8, 2, 6, 8, 1, 5, 5,…\n$ loudness                 &lt;dbl&gt; -2.634, -4.969, -3.432, -3.778, -4.672, -5.38…\n$ mode                     &lt;dbl&gt; 1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, …\n$ speechiness              &lt;dbl&gt; 0.0583, 0.0373, 0.0742, 0.1020, 0.0359, 0.127…\n$ acousticness             &lt;dbl&gt; 0.10200, 0.07240, 0.07940, 0.02870, 0.08030, …\n$ instrumentalness         &lt;dbl&gt; 0.00e+00, 4.21e-03, 2.33e-05, 9.43e-06, 0.00e…\n$ liveness                 &lt;dbl&gt; 0.0653, 0.3570, 0.1100, 0.2040, 0.0833, 0.143…\n$ valence                  &lt;dbl&gt; 0.518, 0.693, 0.613, 0.277, 0.725, 0.585, 0.1…\n$ tempo                    &lt;dbl&gt; 122.036, 99.972, 124.008, 121.956, 123.976, 1…\n$ duration_ms              &lt;dbl&gt; 194754, 162600, 176616, 169093, 189052, 16304…\n\n\nEach row is a song appearing in a playlist. I use the variables track_artist and playlist_genre. The same song can appear in several playlists, so I keep each song once per genre and drop songs with no artist listed.\n\n\nCode\nsongs &lt;- songs_raw |&gt;\n  filter(!is.na(track_artist))|&gt;\n  distinct(playlist_genre, track_id, .keep_all = TRUE)|&gt;\n  select(playlist_genre, track_id, track_artist)\n\ngenre_summary &lt;- songs |&gt;\n  group_by(playlist_genre) |&gt;\n  summarize(\n    n_songs = n(),\n    n_artists = n_distinct(track_artist),\n    songs_per_artist = n_songs / n_artists\n  )\n\ngenre_summary\n\n\n# A tibble: 6 × 4\n  playlist_genre n_songs n_artists songs_per_artist\n  &lt;chr&gt;            &lt;int&gt;     &lt;int&gt;            &lt;dbl&gt;\n1 edm               5537      2516             2.20\n2 latin             4639      2229             2.08\n3 pop               5132      2488             2.06\n4 r&b               5138      2171             2.37\n5 rap               5483      2196             2.50\n6 rock              4451      1573             2.83\n\n\nThe table shows, for each genre, how many songs and how many distinct artists are in the pool, and the average number of songs per artist. Genres with more songs per artist have more artists who could repeat.\n\nVisualizing the original data\n\n\nCode\ngenre_summary |&gt;\n  ggplot(aes(x = reorder(playlist_genre, songs_per_artist),\n             y = songs_per_artist, fill = playlist_genre)) +\n  geom_col(show.legend = FALSE) +\n  labs(\n    title = \"Average Number of Songs per Artist, by Genre\",\n    x = \"Genre\",\n    y = \"Songs per artist (average)\"\n  )\n\n\n\n\n\n\n\n\nFigure 1: Average number of songs per artist in each genre’s song pool.\n\n\n\n\n\nEach bar is one genre, and its height is the average number of songs each artist has in that genre’s pool. Genres with taller bars have artists who appear more often, so a random song is more likely to share an artist with another song. This is the feature that makes repeats more likely."
   },
   {
     "objectID": "estimate.html#description-of-the-simulation",
     "href": "estimate.html#description-of-the-simulation",
-    "title": "Project 3: Does a Shuffled Playlist Repeat Artists",
+    "title": "Does a Shuffled Playlist Repeat Artists?",
     "section": "Description of the Simulation",
     "text": "Description of the Simulation\nI wrote two functions. back_to_back() takes the list of artists for one genre (one entry per song) and a playlist length n. It randomly picks n songs without replacement, which gives a random shuffled order. It returns TRUE if any two neighboring songs have the same artist. estimate_prob() repeats this many times with map_lgl() and takes the proportion of TRUE results, which estimates the probability of a back-to-back repeat. I then use map2_dbl() to run estimate_prob() for every combination of genre and playlist length, so I don’t have to write out each case by hand.\n\n\nCode\n# One shuffled playlist: do any two neighboring songs share an artist?\nback_to_back &lt;- function(artists, n) {\n  playlist &lt;- sample(artists, size = n, replace = FALSE)\n  any(playlist[-1] == playlist[-n])\n}\n\n# Repeat many times to estimate the probability\nestimate_prob &lt;- function(artists, n, reps = 2000) {\n  results &lt;- map_lgl(1:reps, ~ back_to_back(artists, n))\n  mean(results)\n}\n\n# A list with one vector of artists per genre\nartists_by_genre &lt;- split(songs$track_artist, songs$playlist_genre)\n\nsim_results &lt;- expand_grid(\n  genre = names(artists_by_genre),\n  n = seq(10, 200, by = 10)\n) |&gt;\n  mutate(prob = map2_dbl(genre, n, ~ estimate_prob(artists_by_genre[[.x]], .y)))\n\nhead(sim_results)\n\n\n# A tibble: 6 × 3\n  genre     n   prob\n  &lt;chr&gt; &lt;dbl&gt;  &lt;dbl&gt;\n1 edm      10 0.0115\n2 edm      20 0.033 \n3 edm      30 0.037 \n4 edm      40 0.0635\n5 edm      50 0.089 \n6 edm      60 0.082 \n\n\nThis table shows the first few simulation results: each row is a genre and playlist length, with the estimated probability of a back-to-back repeat.\n\n\nCode\nsim_results |&gt;\n  ggplot(aes(x = n, y = prob, color = genre)) +\n  geom_line(linewidth = 1) +\n  labs(\n    title = \"Chance a Shuffled Playlist Repeats an Artist Back to Back\",\n    x = \"Number of songs in the playlist\",\n    y = \"Estimated probability of at least one back-to-back repeat\",\n    color = \"Genre\"\n  )\n\n\n\n\n\n\n\n\nFigure 2: Estimated probability that a shuffled playlist plays the same artist back to back, by playlist length and genre.\n\n\n\n\n\n\n\nCode\nat_100 &lt;- sim_results |&gt; filter(n == 100) |&gt; arrange(desc(prob))\ntop_genre &lt;- at_100$genre[1]\ntop_prob &lt;- round(at_100$prob[1], 2)\nlow_genre &lt;- at_100$genre[nrow(at_100)]\nlow_prob &lt;- round(at_100$prob[nrow(at_100)], 2)"
   },
   {
     "objectID": "estimate.html#what-the-plot-shows",
     "href": "estimate.html#what-the-plot-shows",
-    "title": "Project 3: Does a Shuffled Playlist Repeat Artists",
+    "title": "Does a Shuffled Playlist Repeat Artists?",
     "section": "What the Plot Shows",
     "text": "What the Plot Shows\nThe horizontal axis is the number of songs in the playlist and the vertical axis is the estimated probability of at least one back-to-back repeat. Every genre’s line rises as the playlist gets longer, because a longer playlist has more neighboring pairs that could match. The lines are not the same height: for a 100-song playlist, rock has the highest probability (about 0.25) and pop has the lowest (about 0.11). Each estimate comes from 2,000 simulated playlists, so small wiggles in the lines are simulation noise rather than real differences."
   },
   {
     "objectID": "estimate.html#conclusion",
     "href": "estimate.html#conclusion",
-    "title": "Project 3: Does a Shuffled Playlist Repeat Artists",
+    "title": "Does a Shuffled Playlist Repeat Artists?",
     "section": "Conclusion",
     "text": "Conclusion\nI simulated thousands of shuffled playlists for each genre, using the real distribution of artists in the Spotify data, and estimated how often the same artist plays twice in a row. Longer playlists are more likely to contain a repeat, and genres where artists have more songs in the pool have higher repeat probabilities. These results apply to playlists made by picking songs completely at random from these Spotify genre pools. They may not describe real listening, since a real shuffle feature may avoid repeats and a real listener’s library is not a random sample of these songs."
   },
@@ -436,49 +436,49 @@
   {
     "objectID": "sql.html",
     "href": "sql.html",
-    "title": "Project 5: Search Rates in Police Stops",
+    "title": "Search Rates in Police Stops",
     "section": "",
     "text": "For project 5 I used SQL to explore the Stanford Open Policing Project database (Pierson et al. 2020). I’m interested in whether the rate at which police search a person during a stop differs by the person’s race, and whether those differences change over time. To answer this, I combine the stop tables for three California police departments (Oakland, San Diego, and San Francisco) using UNION ALL, then use SQL to compute yearly and overall search rates by race. I present the results in two plots and one table."
   },
   {
     "objectID": "sql.html#plan",
     "href": "sql.html#plan",
-    "title": "Project 5: Search Rates in Police Stops",
+    "title": "Search Rates in Police Stops",
     "section": "",
     "text": "For project 5 I used SQL to explore the Stanford Open Policing Project database (Pierson et al. 2020). I’m interested in whether the rate at which police search a person during a stop differs by the person’s race, and whether those differences change over time. To answer this, I combine the stop tables for three California police departments (Oakland, San Diego, and San Francisco) using UNION ALL, then use SQL to compute yearly and overall search rates by race. I present the results in two plots and one table."
   },
   {
     "objectID": "sql.html#connect-to-the-database",
     "href": "sql.html#connect-to-the-database",
-    "title": "Project 5: Search Rates in Police Stops",
+    "title": "Search Rates in Police Stops",
     "section": "Connect to the database",
     "text": "Connect to the database\nThe host, user, and password are stored in my local .Renviron file, so they are never posted to GitHub.\n\n\nCode\nlibrary(DBI)\nlibrary(RMariaDB)\nlibrary(tidyverse)\n\nSys.setenv(MARIADB_TLS_DISABLE_PEER_VERIFICATION = 1)\ncon_traffic &lt;- DBI::dbConnect(\n  RMariaDB::MariaDB(),\n  dbname = \"traffic\",\n  host = Sys.getenv(\"TRAFFIC_HOST\"),\n  user = Sys.getenv(\"TRAFFIC_USER\"),\n  password = Sys.getenv(\"TRAFFIC_PWD\")\n)"
   },
   {
     "objectID": "sql.html#query-1-stops-and-search-rates-by-city-year-and-race",
     "href": "sql.html#query-1-stops-and-search-rates-by-city-year-and-race",
-    "title": "Project 5: Search Rates in Police Stops",
+    "title": "Search Rates in Police Stops",
     "section": "Query 1: Stops and search rates by city, year, and race",
     "text": "Query 1: Stops and search rates by city, year, and race\nI stack the three tables with UNION ALL (the tables all have the same date, subject_race, and search_conducted columns). I keep only stops with a recorded date and search indicator, pull out the year with YEAR(), and use CASE WHEN to turn the search indicator into 0/1. GROUP BY and HAVING then give a search rate for every city-year-race group that has at least 50 stops.\n\n\nCode\nSELECT city,\n       YEAR(date) AS year,\n       subject_race,\n       COUNT(*) AS n_stops,\n       SUM(CASE WHEN search_conducted = 1 THEN 1 ELSE 0 END) AS n_searches,\n       AVG(CASE WHEN search_conducted = 1 THEN 1 ELSE 0 END) AS search_rate\nFROM (\n  SELECT 'Oakland' AS city, date, subject_race, search_conducted\n  FROM ca_oakland_2020_04_01\n  UNION ALL\n  SELECT 'San Diego' AS city, date, subject_race, search_conducted\n  FROM ca_san_diego_2020_04_01\n  UNION ALL\n  SELECT 'San Francisco' AS city, date, subject_race, search_conducted\n  FROM ca_san_francisco_2020_04_01\n) AS all_stops\nWHERE date IS NOT NULL\n  AND search_conducted IS NOT NULL\n  AND subject_race IN ('black', 'white', 'hispanic')\nGROUP BY city, YEAR(date), subject_race\nHAVING COUNT(*) &gt;= 50\nORDER BY city, year, subject_race;\n\n\n\nPlot 1: Search rate over time\n\n\nCode\nsearch_by_year |&gt;\n  mutate(subject_race = str_to_title(subject_race)) |&gt;\n  ggplot(aes(x = year, y = search_rate, color = subject_race)) +\n  geom_line(linewidth = 1) +\n  geom_point(size = 2) +\n  facet_wrap(~ city) +\n  scale_x_continuous(breaks = seq(2008,2026, by= 4))+\n  scale_y_continuous(labels = scales::percent) +\n  labs(\n    title = \"Share of Police Stops That Involved a Search, by Race\",\n    subtitle = \"Oakland, San Diego, and San Francisco (groups with 50+ stops)\",\n    x = \"Year of stop\",\n    y = \"Percent of stops with a search\",\n    color = \"Race of person stopped\",\n    caption = \"Source: Stanford Open Policing Project\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\n\nFigure 1: Share of police stops that involved a search each year, by race of the person stopped, in Oakland, San Diego, and San Francisco.\n\n\n\n\n\nPlot 1 shows the percent of stops that involved a search, by year, for each race, with one panel per city. The three departments cover different years: Oakland 2013 to 2017, San Diego 2014 to 2017, and San Francisco 2007 to 2016. In every city, Black drivers have the highest search rate in nearly every year, and white drivers have the lowest. The one exception is early San Francisco, where Hispanic and Black rates are close in 2007 to 2009. Oakland has by far the highest rates, with Black stops ending in a search about 33% to 42% of the time, compared with 12% to 20% for white stops. Oakland’s rates dipped in 2014 and 2015 and then rose in 2016 and 2017 for all three groups. San Diego’s rates are lower and fairly flat, with Black rates around 8% to 10% and white rates around 2% to 4%. In San Francisco, the Black search rate stayed roughly between 14% and 18% across the decade. The Hispanic rate fell from about 15% in 2008 to about 5% to 6% by 2014, and the white rate slowly declined from about 4% to 2%. As a result, the gap between Black and Hispanic drivers in San Francisco widened over time."
   },
   {
     "objectID": "sql.html#query-2-overall-search-rates-by-city-and-race",
     "href": "sql.html#query-2-overall-search-rates-by-city-and-race",
-    "title": "Project 5: Search Rates in Police Stops",
+    "title": "Search Rates in Police Stops",
     "section": "Query 2: Overall search rates by city and race",
     "text": "Query 2: Overall search rates by city and race\nHere I collapse across years and compare the overall search rate and the number of stops for each city and race. ORDER BY sorts the groups by search rate within each city.\n\n\nCode\nSELECT city,\n       subject_race,\n       COUNT(*) AS n_stops,\n       AVG(CASE WHEN search_conducted = 1 THEN 1 ELSE 0 END) AS search_rate\nFROM (\n  SELECT 'Oakland' AS city, subject_race, search_conducted\n  FROM ca_oakland_2020_04_01\n  UNION ALL\n  SELECT 'San Diego' AS city, subject_race, search_conducted\n  FROM ca_san_diego_2020_04_01\n  UNION ALL\n  SELECT 'San Francisco' AS city, subject_race, search_conducted\n  FROM ca_san_francisco_2020_04_01\n) AS all_stops\nWHERE search_conducted IS NOT NULL\n  AND subject_race IN ('black', 'white', 'hispanic', 'asian/pacific islander')\nGROUP BY city, subject_race\nORDER BY city, search_rate DESC;\n\n\n\nPlot 2: Overall search rate by city and race\n\n\nCode\nsearch_by_city |&gt;\n  mutate(subject_race = str_to_title(subject_race)) |&gt;\n  ggplot(aes(x = city, y = search_rate, fill = subject_race)) +\n  geom_col(position = \"dodge\") +\n  scale_y_continuous(labels = scales::percent) +\n  labs(\n    title = \"Overall Search Rate by City and Race of Person Stopped\",\n    x = \"City police department\",\n    y = \"Percent of stops with a search\",\n    fill = \"Race of person stopped\",\n    caption = \"Source: Stanford Open Policing Project\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\n\nFigure 2: Overall share of police stops that involved a search in each city, by race of the person stopped.\n\n\n\n\n\nPlot 2 collapses across years and compares the overall search rate by city and race. In every city, Black people are searched most often: about 38% of stops in Oakland, 15.5% in San Francisco, and 9.1% in San Diego. Hispanic people have the second-highest rate in all three cities. The lowest rates belong to Asian/Pacific Islander and white people. They are nearly tied in Oakland (16.1% and 15.4%) and exactly tied in San Diego (2.8% each), while in San Francisco Asian/Pacific Islander people are lowest (1.8%). The gap between groups is largest in relative terms in San Francisco, where the Black search rate is about 5 times the white rate (15.5% versus 3.1%). In San Diego it is about 3 times (9.1% versus 2.8%), and in Oakland about 2.5 times (38.0% versus 15.4%), even though Oakland has the largest gap in percentage points (about 23 points). Overall, Oakland has the highest search rates for every group, and San Diego has the lowest.\n\n\nTable: Number of stops behind each rate\n\n\nCode\nsearch_by_city |&gt;\n  mutate(n_stops = as.numeric(n_stops),\n         search_rate = scales::percent(search_rate, accuracy = 0.1),\n         n_stops = scales::comma(n_stops)) |&gt;\n  knitr::kable(\n    col.names = c(\"City\", \"Race\", \"Number of stops\", \"Search rate\"),\n    caption = \"Stops and search rates by city and race\"\n  )\n\n\n\nStops and search rates by city and race\n\n\nCity\nRace\nNumber of stops\nSearch rate\n\n\n\n\nOakland\nblack\n78,925\n38.0%\n\n\nOakland\nhispanic\n26,257\n25.6%\n\n\nOakland\nasian/pacific islander\n8,099\n16.1%\n\n\nOakland\nwhite\n15,628\n15.4%\n\n\nSan Diego\nblack\n42,705\n9.1%\n\n\nSan Diego\nhispanic\n117,083\n5.6%\n\n\nSan Diego\nasian/pacific islander\n32,541\n2.8%\n\n\nSan Diego\nwhite\n162,226\n2.8%\n\n\nSan Francisco\nblack\n152,196\n15.5%\n\n\nSan Francisco\nhispanic\n116,014\n9.9%\n\n\nSan Francisco\nwhite\n372,318\n3.1%\n\n\nSan Francisco\nasian/pacific islander\n157,684\n1.8%\n\n\n\n\n\nThe table gives the number of stops behind each search rate. Every group has thousands of stops, even the smallest (Asian/Pacific Islander people in Oakland, with 8,099), so none of the rates is based on a tiny sample. The groups making up most stops differ by city. Black people account for the largest share of stops in Oakland (78,925 of about 128,900 stops, or roughly 61%), while white people account for the largest share in San Diego (162,226, about 46%) and San Francisco (372,318, about 47%). Black people are also stopped in large numbers in San Francisco (152,196 stops, about 19% of the total). These counts show how many stops were made, not how large each group is in the population, so they cannot say by themselves whether any group is stopped more than expected."
   },
   {
     "objectID": "sql.html#summary",
     "href": "sql.html#summary",
-    "title": "Project 5: Search Rates in Police Stops",
+    "title": "Search Rates in Police Stops",
     "section": "Summary",
     "text": "Summary\nI queried three SQL tables from the Stanford Open Policing Project (Oakland, San Diego, and San Francisco), combined them with UNION ALL, and used WHERE, GROUP BY, HAVING, CASE WHEN, YEAR(), and ORDER BY to compute search rates by city, year, and race. The plots show that Black and Hispanic people were searched at higher rates than white people in all three cities, and that the size of the gap varied: it was largest in relative terms in San Francisco and largest in percentage points in Oakland. Search rates were stable or slightly falling in San Diego and San Francisco but rose in Oakland after 2015. These differences do not on their own show discrimination, because the data do not record why each stop happened or how often searches found contraband, and the three departments cover different years and may record searches differently."
   },
   {
     "objectID": "sql.html#reference",
     "href": "sql.html#reference",
-    "title": "Project 5: Search Rates in Police Stops",
+    "title": "Search Rates in Police Stops",
     "section": "Reference",
     "text": "Reference\nPierson, Emma, Camelia Simoiu, Jan Overgoor, et al. 2020. “A Large-Scale Analysis of Racial Disparities in Police Stops Across the United States.” Nature Human Behaviour, 1-10."
   },
@@ -486,8 +486,8 @@
     "objectID": "finalpres.html#the-question",
     "href": "finalpres.html#the-question",
     "title": "Final Presentation",
-    "section": "The question",
-    "text": "The question\nDo penguins with longer flippers also weigh more?\nAnd is that true for all three species?\n\nMy question is simple: if I know how long a penguin’s flipper is, does that tell me anything about how much it weighs? And does that work the same way for Adelie, Chinstrap, and Gentoo penguins, or do the species differ?"
+    "section": "",
+    "text": "Do penguins with longer flippers also weigh more?\nAnd is that true for all three species?\n\nMy question is simple: if I know how long a penguin’s flipper is, does that tell me anything about how much it weighs? And does that work the same way for Adelie, Chinstrap, and Gentoo penguins, or do the species differ?"
   },
   {
     "objectID": "finalpres.html#the-data",
@@ -501,7 +501,7 @@
     "href": "finalpres.html#the-plot",
     "title": "Final Presentation",
     "section": "The plot",
-    "text": "The plot\n\n\nFigure 1: Flipper length and body mass for 342 penguins, with a trend line for each species.\n\nEach dot is one penguin. Going right means a longer flipper, going up means a heavier penguin. The colors are the three species, and the lines are a straight-line trend for each species."
+    "text": "The plot\n\n\n\n\n\n\n\n\nFigure 1: Flipper length and body mass for 342 penguins, with a trend line for each species.\n\n\n\n\n\n\nEach dot is one penguin. Going right means a longer flipper, going up means a heavier penguin. The colors are the three species, and the lines are a straight-line trend for each species."
   },
   {
     "objectID": "finalpres.html#what-it-shows",
@@ -576,7 +576,7 @@
   {
     "objectID": "tidytuesday1.html#what-the-plot-shows",
     "href": "tidytuesday1.html#what-the-plot-shows",
-    "title": "Palm Trees",
+    "title": "Palm Trees: Leaf Number by Tribe",
     "section": "What the plot shows",
     "text": "What the plot shows\nFigure 1 shows a wide range across tribes. Phoeniceae (the tribe that includes date palms) has the highest average, at roughly 44 leaves, followed by Corypheae and Borasseae. At the other end, Irarteeae and Chamaedoreeae average fewer than 8 leaves.\nSome caution is needed. About half of the species in the data have no recorded max_leaf_number, so these averages use only the species that do. A few tribes are also represented by only one or two species, so their averages could change a lot with more data. Because of this, the plot is best read as a rough comparison between tribes, not a precise ranking."
   },
@@ -593,5 +593,12 @@
     "title": "Chelsea",
     "section": "My Work",
     "text": "My Work\n\nPalm Tree Traits: how the maximum number of leaves differs across groups of palm species.\nPenguin Body Measurements: how flipper length and body mass are related in Antarctic penguins.\nEmily Dickinson’s Poems: a text analysis of the themes and dashes in her poems.\nShuffled Playlist Simulation: a simulation of how often a shuffled playlist plays the same artist twice in a row.\nPolice Stop Search Rates (SQL): search rates in police stops by race in three California cities.\nData Ethics: COMPAS: an essay on the ethics of a criminal risk score used in courts.\nPresentation: Penguins: a short slide presentation on the penguin analysis."
+  },
+  {
+    "objectID": "finalpres.html",
+    "href": "finalpres.html",
+    "title": "Final Presentation",
+    "section": "",
+    "text": "Do penguins with longer flippers also weigh more?\nAnd is that true for all three species?\n\nMy question is simple: if I know how long a penguin’s flipper is, does that tell me anything about how much it weighs? And does that work the same way for Adelie, Chinstrap, and Gentoo penguins, or do the species differ?"
   }
 ]

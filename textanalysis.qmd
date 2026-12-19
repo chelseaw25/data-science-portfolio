@@ -34,6 +34,7 @@ The regular expression `(?<=gutenberg)\\d` uses a **lookbehind**
 to grab the digit that comes right after "gutenberg" in the file name.
 
 ```{r}
+#| label: read-poems
 library(tidyverse)
 library(DickinsonPoems)
 

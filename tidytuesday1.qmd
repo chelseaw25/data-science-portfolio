@@ -1,9 +1,9 @@
 ---
-title: "Palm Trees"
+title: "Palm Trees: Leaf Number by Tribe"
 description: |
-  Analysis of palm trees data 
+  How the maximum number of leaves differs across groups of palm species
 author: Chelsea Williams
-date: Septemer 28, 2026
+date: September 28, 2026
 format:
   html:
     code-fold: true
@@ -14,24 +14,37 @@ execute:
 
 ## About the data
 
-This dataset comes from the [TidyTuesday project](https://github.com/rfordatascience/tidytuesday/blob/main/data/2025/2025-03-18/readme.md) (week of March 18, 2025). It contains information on palm tree traits from around the world, like leaf number and stem height. The plot shows how number of leaves varies across palm tribes.
+This dataset comes from the [TidyTuesday project](https://github.com/rfordatascience/tidytuesday/blob/main/data/2025/2025-03-18/readme.md) (week of March 18, 2025). It describes traits of palm species from around the world, such as leaf number, stem height, and fruit size. Each row is one palm **species**.
+
+I use two columns:
+
+- `palm_tribe`: the tribe a species belongs to. A tribe is a group of closely related palm species.
+- `max_leaf_number`: the maximum number of leaves recorded for a species.
+
+My question is: **do some palm tribes tend to have more leaves than others?** To answer it, I take the `max_leaf_number` of every species in a tribe and average them. So an "average maximum number of leaves" of 40 means that, on average, species in that tribe have a recorded maximum of about 40 leaves.
 
 ## Plot
-``` {r}
+
+```{r}
 #| label: fig-palm-leaves
 #| fig-cap: "Average maximum number of leaves for each palm tribe. Palm tribes with data on leaf number are shown, ordered from fewest to most leaves."
 #| fig-alt: "Horizontal bar chart with 28 palm tribes listed on the y-axis and the average maximum number of leaves on the x-axis. Bars are sorted from shortest at the bottom to longest at the top. Phoeniceae has the longest bar at about 44 leaves, followed by Corypheae at about 40 and Borasseae at about 33. Irarteeae has the shortest bar at about 6 leaves, followed by Chamaedoreeae at about 7."
 #| fig-height: 7
-
-
 library(tidyverse)
 
+# Read in the palm tree data from the TidyTuesday GitHub repository
 palmtrees <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-03-18/palmtrees.csv')
 
 palmtrees |>
+  # Make one group per tribe
   group_by(palm_tribe) |>
+  # Average the maximum leaf number across species in each tribe
+  # (na.rm = TRUE ignores species with no leaf data)
   summarize(avg_leaves = mean(max_leaf_number, na.rm = TRUE)) |>
+  # Remove any tribe with no leaf data at all (its average would be NaN)
   drop_na() |>
+  # fct_reorder() turns palm_tribe into a factor and orders it by avg_leaves,
+  # so the bars are sorted instead of listed alphabetically
   ggplot(aes(x = avg_leaves, y = fct_reorder(palm_tribe, avg_leaves))) +
   geom_col(fill = "darkgreen") +
   labs(
@@ -52,4 +65,4 @@ Some caution is needed. About half of the species in the data have no recorded `
 
 TidyTuesday: [Palm Trees, March 18, 2025](https://github.com/rfordatascience/tidytuesday/blob/main/data/2025/2025-03-18/readme.md)
 
-Original source: Kissling, W. D., Balslev, H., Baker, W. J., Dransfield, J., Göldel, B., Lim, J. Y., Onstein, R. E., & Svenning, J.-C. (2019). PalmTraits 1.0, a species-level functional trait database of palms worldwide. *Scientific Data*, 6, 178. Accessed via the [palmtrees R package](https://github.com/EmilHvitfeldt/palmtrees).
+Original source: Kissling, W. D., Balslev, H., Baker, W. J., Dransfield, J., Göldel, B., Lim, J. Y., Onstein, R. E., & Svenning, J.-C. (2019). PalmTraits 1.0, a species-level functional trait database of palms worldwide. *Scientific Data*, 6, 178. Accessed through the [palmtrees R package](https://github.com/EmilHvitfeldt/palmtrees) by Emil Hvitfeldt.

@@ -1,5 +1,5 @@
 ---
-title: "Project 3: Does a Shuffled Playlist Repeat Artists"
+title: "Does a Shuffled Playlist Repeat Artists?"
 author: "Chelsea Williams"
 date: November 5th, 2026
 format:
